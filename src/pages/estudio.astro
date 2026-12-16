@@ -1,0 +1,302 @@
+---
+// El estudio: Irati Burgués Asteasu, su trayectoria, cómo trabaja en red, clientes, radio, docencia y exposiciones.
+// Fuentes: su web (Sobre mí, Clientes, Otros proyectos, blog), Instagram, BDCC Magazine (sep 2025). Ver investigacion/universo.md.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { SITE } from '../data/site';
+import irati from '../assets/fotos/irati-estudio.jpg';
+import oficina from '../assets/fotos/oficina-paseo.jpg';
+
+const path = '/estudio/';
+const crumbs = [{ name: 'Estudio', path }];
+const title = 'Irati Burgués Asteasu, arquitecta en Bilbao | b-studio';
+const description = 'Irati Burgués Asteasu es arquitecta desde 2006 y fundó b-studio en Bilbao en 2010. Rehabilitación, reformas y urbanismo con perspectiva de género.';
+
+const trayectoria = [
+  { anio: '2006', t: 'Arquitecta por la Escuela Técnica Superior de Arquitectura de San Sebastián, con estancias en la Università degli Studi di Firenze y en la Escuela de Arquitectura de Granada.' },
+  { anio: '2006-2010', t: 'Colaboradora en estudios de arquitectura de proyectos grandes antes de abrir el suyo.' },
+  { anio: '2010', t: 'Máster en Investigación en Creación Artística (Bellas Artes, UPV/EHU), con un trabajo sobre la evolución de la vivienda. Ese mismo año nace b-studio.' },
+  { anio: '2013-2019', t: 'Secretaria de la Junta de la Delegación en Bizkaia del Colegio Oficial de Arquitectos Vasco-Navarro.' },
+  { anio: '2014-2019', t: 'Ocho encargos de oficinas en la Torre Iberdrola.' },
+  { anio: '2019', t: 'Cofunda Studio 101, en Francia, para gestionar proyectos de edificación en varios países.' },
+  { anio: '2024', t: 'El edificio de La Estación 86, en Ortuella, del que fue gestora del proyecto básico y directora de obra, es finalista de los Advanced Rehabitech Awards.' },
+  { anio: '2026', t: 'Estrena «Hiri Bizia», una sección mensual compartida en Hoy por Hoy Bilbao (Cadena SER).' },
+];
+const red = [
+  { n: 'Matxalen Acasuso', d: 'Arquitecta. Colaboran en vivienda, en investigación y en la jornada «Arquitectas, profesión, comunicación».' },
+  { n: 'Reformas y Rehabilitaciones Ezia', d: 'La constructora de confianza: firma la obra de una veintena de proyectos de esta web.' },
+  { n: 'Gogara Arkitektura', d: 'Estudio de Bilbao con el que comparte proyectos de vivienda.' },
+  { n: 'Ttipi Studio', d: 'Urbanismo participativo y el informe de espacios en transición para el Gobierno Vasco.' },
+  { n: 'David Herranz', d: 'Fotógrafo de cine que retrata buena parte de sus obras terminadas, a menudo con alguien viviéndolas.' },
+  { n: 'Studio 101', d: 'Su agencia en Francia, con Luc Germain, Sofia Steffenoni y Simona Auteri.' },
+];
+const clientes = ['Ayuntamiento de Bilbao', 'Ayuntamiento de Sopela', 'Ayuntamiento de Irun', 'Gobierno Vasco', 'Ihobe', 'Uría Menéndez', 'Accenture', 'Zurich', 'Schneider Electric', 'Torre Iberdrola', 'Elecnor', 'Arkeo', 'Zutik Zentroa', 'Murgibe', 'Clínica Murias Dental', 'Óptica Jesús', 'Ortopedia Ortoka', 'Vicente Paredes', 'La Casa del Yogur'];
+const voz = [
+  { anio: '2026', t: '«Hiri Bizia», sección mensual en Hoy por Hoy Bilbao, Cadena SER: arquitectura, urbanismo y diseño, y cómo las casas y las ciudades condicionan nuestra forma de vivir.' },
+  { anio: '2025', t: 'Reportaje «Arquitectura como lenguaje cultural y creativo», en BDCC Magazine (Basque District of Culture and Creativity).' },
+  { anio: '2025', t: 'Publicación «Arquitectas, profesión, comunicación», crónica bilingüe de la jornada de 2022 que comisarió con Matxalen Acasuso en el Colegio de Arquitectos.' },
+  { anio: '2021', t: 'Curso y charla «La participación en arquitectura y urbanismo», en la Delegación en Bizkaia del COAVN.' },
+  { anio: '2018-2020', t: 'Colaboraciones de verano en Hoy por Hoy Bilbao (Cadena SER) sobre urbanismo, vivienda y una ciudad más amable.' },
+  { anio: '2016', t: 'Conferencia en la Universidad de la Sorbona, en París, sobre la evolución de Bilbao a través de la cultura y la arquitectura. Ponente en el workshop BIA sobre regeneración de espacios en desuso.' },
+  { anio: '2012', t: 'Masterclass y workshop sobre participación en el planeamiento urbano, en el máster de urbanismo de la Universidad de Deusto.' },
+];
+const expos = [
+  { anio: '2017', t: 'Croquis: exposición de fotografías sobre lo construido, en Zutik Zentroa.' },
+  { anio: '2013', t: 'Coordinación del ciclo Paisaje Trifásico, comisariado por Leyre Goikoetxea.' },
+  { anio: '2011', t: 'Comisariado del ciclo Línea Tangente, para acercar el Colegio de Arquitectos a la ciudad a través del arte.' },
+  { anio: '2010-2015', t: 'Visitas guiadas por Bilbao: la Alhóndiga, la ría en bicicleta y Bilbao La Vieja.' },
+];
+const persona = {
+  '@type': 'AboutPage',
+  '@id': `${SITE.url}${path}#pagina-sobre`,
+  mainEntity: { '@id': `${SITE.url}/estudio/#irati` },
+};
+---
+<Base title={title} description={description} path={path} pageType="AboutPage" crumbs={crumbs} schema={[persona]} ogImage="/og/irati-burgues.jpg" ogImageAlt="Irati Burgués Asteasu, arquitecta de b-studio, en su mesa de trabajo">
+  <section class="est-cab tema-dia" data-tema-banda="dia">
+    <div class="contenedor est-cab__rejilla">
+      <div class="est-cab__texto">
+        <Migas crumbs={crumbs} />
+        <h1 class="t-1 titular-animado"><span class="linea-mascara"><span>Irati Burgués Asteasu,</span></span> <span class="linea-mascara"><span>arquitecta en Bilbao</span></span></h1>
+        <p class="t-4" data-aparece>Arquitecta desde 2006. Fundó b-studio en Bilbao en 2010, después de trabajar en estudios de grandes proyectos. Rehabilitación, reformas y urbanismo con perspectiva de género.</p>
+        <p class="est-cab__bio t-cuerpo" data-aparece style="--i:1">En Instagram se presenta así: «Arquitectura a escala humana. De lo íntimo a lo urbano. Bilbao · París» (París, por Studio 101, su agencia en Francia). Trabaja en euskera y en castellano.</p>
+      </div>
+      <figure class="est-cab__foto" data-mascara>
+        <div class="foto"><Image src={irati} alt="Irati Burgués Asteasu, arquitecta y fundadora de b-studio, sonriendo en su mesa de trabajo" widths={[400, 640, 800]} sizes="(max-width: 860px) 100vw, 42vw" loading="eager" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="est-cita tema-noche seccion" data-tema-banda="noche">
+    <div class="contenedor">
+      <blockquote class="est-cita__q">
+        <p class="t-1 titular-animado"><span class="linea-mascara"><span>«No olvidemos</span></span> <span class="linea-mascara"><span>que el cliente decide.»</span></span></p>
+      </blockquote>
+      <p class="t-s atenuado" data-aparece>Irati Burgués, en BDCC Magazine (2025)</p>
+      <div class="est-cita__texto">
+        <p class="t-4" data-aparece>b-studio nació en la crisis de 2008, con la idea de una estructura pequeña que trabaja en red. En palabras de Irati, «como un estudio de tamaño medio, pero con la ligereza de una estructura pequeña».</p>
+        <p class="t-4" data-aparece style="--i:1">Cuando un proyecto lo pide, se suman otras arquitectas, ingenieras, diseñadoras o personas que trabajan en innovación social. En obra, a menudo con la misma constructora: Reformas y Rehabilitaciones Ezia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="est-tray tema-dia seccion" data-tema-banda="dia" aria-labelledby="tray-titulo">
+    <div class="contenedor est-tray__rejilla">
+      <h2 id="tray-titulo" class="t-2" data-aparece>Trayectoria</h2>
+      <ol class="linea-tiempo">
+        {trayectoria.map((t, i) => (
+          <li data-aparece style={`--i:${i % 3}`}>
+            <span class="t-mono">{t.anio}</span>
+            <p class="t-cuerpo">{t.t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="est-red tema-dia-2 seccion" data-tema-banda="dia" aria-labelledby="red-titulo">
+    <div class="contenedor">
+      <div class="est-red__cab">
+        <h2 id="red-titulo" class="t-2" data-aparece>Con quién trabaja</h2>
+        <figure class="est-red__foto" data-mascara>
+          <div class="foto"><Image src={oficina} alt="Oficina terminada en un antiguo local de Bilbao, con una persona cruzando bajo la estructura metálica" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading="lazy" /></div>
+        </figure>
+      </div>
+      <ul class="est-red__lista">
+        {red.map((r, i) => (
+          <li data-aparece style={`--i:${i % 2}`}>
+            <h3 class="t-3">{r.n}</h3>
+            <p class="t-cuerpo">{r.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="est-clientes tema-noche seccion" data-tema-banda="noche" aria-labelledby="clientes-titulo">
+    <div class="contenedor">
+      <h2 id="clientes-titulo" class="t-2" data-aparece>Clientes y colaboraciones</h2>
+      <ul class="est-clientes__lista">
+        {clientes.map((c, i) => <li data-aparece style={`--i:${i % 4}`}>{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="est-voz tema-dia seccion" data-tema-banda="dia" aria-labelledby="voz-titulo">
+    <div class="contenedor est-voz__rejilla">
+      <div>
+        <h2 id="voz-titulo" class="t-2" data-aparece>Radio, docencia y publicaciones</h2>
+        <ol class="linea-tiempo linea-tiempo--compacta">
+          {voz.map((t, i) => (
+            <li data-aparece style={`--i:${i % 3}`}><span class="t-mono">{t.anio}</span><p class="t-cuerpo">{t.t}</p></li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <h2 class="t-2" data-aparece>Exposiciones y visitas</h2>
+        <ol class="linea-tiempo linea-tiempo--compacta">
+          {expos.map((t, i) => (
+            <li data-aparece style={`--i:${i % 3}`}><span class="t-mono">{t.anio}</span><p class="t-cuerpo">{t.t}</p></li>
+          ))}
+        </ol>
+        <p class="t-s atenuado est-voz__nota">Además, trabajos en plataformas de arquitectura como A trois, SARE arquitectura, NUKE y Senf Werkstatt, y propuestas a concurso: están en <a href="/proyectos/concursos/">concursos</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .est-cab {
+    padding-top: calc(var(--cab) + clamp(40px, 6vw, 88px));
+    padding-bottom: var(--seccion);
+  }
+  .est-cab__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: end;
+  }
+  .est-cab__texto {
+    display: grid;
+    gap: 22px;
+  }
+  .est-cab__texto .t-4 {
+    max-width: 38ch;
+  }
+  .est-cab__bio {
+    max-width: 46ch;
+  }
+  .est-cab__foto .foto {
+    aspect-ratio: 5 / 4;
+  }
+  .est-cab__foto img {
+    filter: grayscale(1);
+  }
+  .est-cita__q p {
+    max-width: 14em;
+  }
+  .est-cita > .contenedor > .t-s {
+    margin-top: 18px;
+  }
+  .est-cita__texto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px clamp(32px, 5vw, 80px);
+    margin-top: clamp(40px, 6vw, 88px);
+    color: rgba(251, 251, 250, 0.86);
+  }
+  .est-tray__rejilla,
+  .est-voz__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .est-voz__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .linea-tiempo {
+    position: relative;
+    display: grid;
+    gap: 0;
+    border-left: 1px solid var(--linea);
+  }
+  .linea-tiempo li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 0 18px 28px;
+  }
+  .linea-tiempo li::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 25px;
+    width: 7px;
+    height: 7px;
+    background: var(--luz);
+  }
+  .linea-tiempo--compacta {
+    margin-top: 28px;
+  }
+  .linea-tiempo--compacta li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .est-red__cab {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: end;
+  }
+  .est-red__foto .foto {
+    aspect-ratio: 16 / 9;
+  }
+  .est-red__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(32px, 5vw, 96px);
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .est-red__lista li {
+    display: grid;
+    gap: 8px;
+    padding-block: 24px;
+    border-top: 1px solid var(--linea);
+  }
+  .est-clientes__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .est-clientes__lista li {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    font-stretch: 86%;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: rgba(251, 251, 250, 0.82);
+  }
+  .est-clientes__lista li:not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.45em;
+    color: var(--luz);
+  }
+  .est-voz__nota {
+    margin-top: 28px;
+  }
+  .est-voz__nota a {
+    color: var(--texto);
+  }
+  .est-fin__dentro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .est-fin__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+  @media (max-width: 860px) {
+    .est-cab__rejilla,
+    .est-cita__texto,
+    .est-tray__rejilla,
+    .est-voz__rejilla,
+    .est-red__cab,
+    .est-red__lista {
+      grid-template-columns: 1fr;
+    }
+    .linea-tiempo li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

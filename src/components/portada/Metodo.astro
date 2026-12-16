@@ -1,0 +1,128 @@
+---
+// Cómo trabajamos, en cuatro verbos. Tarjetas que se apilan al bajar (cada una se fija arriba y la siguiente la tapa).
+// El método es el que describe su ficha de rehabilitación: estudio previo, proyecto y licencia, seguimiento de obra y llave en mano.
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { fotosDe } from '../../data/proyectos';
+const pasos = [
+  { verbo: 'Escuchar', texto: 'Vemos la casa como está y hablamos de cómo quieres vivirla: qué necesitas, qué te sobra y con qué presupuesto contamos.', img: fotosDe('xi-antes')[0], alt: 'Pasillo de un piso de Atxuri antes de la reforma, en blanco y negro', bn: true },
+  { verbo: 'Dibujar', texto: 'Distribución, luz, almacenaje e instalaciones, hasta el último armario. Y la documentación técnica para pedir la licencia.', img: fotosDe('xi-plano')[0], alt: 'Plano de distribución de la vivienda X+I dibujado por b-studio', plano: true },
+  { verbo: 'Elegir', texto: 'Materiales, acabados e iluminación se eligen contigo, para que encajen en el presupuesto antes de empezar la obra.', img: fotosDe('ja')[6], alt: 'Encimera de terrazo y grifo de la cocina de la vivienda JA' },
+  { verbo: 'Dirigir la obra', texto: 'Dirección de obra y seguimiento hasta el final, con constructoras de confianza. Si lo prefieres, todo llave en mano.', img: fotosDe('xi')[0], alt: 'Salón terminado de la vivienda X+I con suelo de madera en espiga y librería blanca' },
+];
+---
+<section class="metodo tema-noche" data-tema-banda="noche" aria-labelledby="metodo-titulo" data-metodo>
+  <div class="contenedor metodo__cab">
+    <h2 id="metodo-titulo" class="t-1 titular-animado"><span class="linea-mascara"><span>Cómo trabajamos.</span></span></h2>
+    <a class="enlace" href="/servicios/proyecto-licencia-direccion-obra/" data-aparece>El método, paso a paso<Icono nombre="arrow-right" /></a>
+  </div>
+  <ol class="metodo__pila">
+    {pasos.map((p, i) => (
+      <li class="paso" data-paso style={`--k:${i}`}>
+        <div class="paso__tarjeta contenedor">
+          <div class="paso__dentro">
+            <div class="paso__texto">
+              <h3 class="t-1">{p.verbo}</h3>
+              <p class="t-4">{p.texto}</p>
+            </div>
+            <div class:list={['paso__foto foto', { 'es-plano': p.plano, 'es-bn': p.bn }]}>
+              <Image src={p.img} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 46vw" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .metodo {
+    padding-top: var(--seccion);
+    padding-bottom: calc(var(--seccion) * 0.6);
+  }
+  .metodo__cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+  .paso {
+    position: sticky;
+    top: calc(var(--cab) + 12px + var(--k) * 14px);
+    padding-bottom: 24px;
+  }
+  .paso__dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 72px);
+    min-height: min(72dvh, 680px);
+    padding: clamp(24px, 3.4vw, 48px);
+    background: var(--noche-2);
+    border: 1px solid var(--linea);
+    transform-origin: 50% 0;
+  }
+  .paso:nth-child(even) .paso__dentro {
+    background: var(--noche-3);
+  }
+  .paso__texto {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+  }
+  .paso__texto .t-4 {
+    max-width: 30ch;
+    color: rgba(251, 251, 250, 0.82);
+  }
+  .paso__foto {
+    min-height: 280px;
+  }
+  .paso__foto.es-bn img {
+    filter: grayscale(1) contrast(1.05);
+  }
+  .paso__foto.es-plano {
+    background: var(--blanco);
+  }
+  .paso__foto.es-plano img {
+    object-fit: contain;
+    padding: 6%;
+  }
+  @media (max-width: 860px) {
+    .paso {
+      position: relative;
+      top: 0;
+    }
+    .paso__dentro {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .paso__foto {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const s = document.querySelector<HTMLElement>('[data-metodo]');
+  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 861px)', () => {
+      const pasos = [...s.querySelectorAll<HTMLElement>('[data-paso]')];
+      pasos.forEach((p, i) => {
+        const sig = pasos[i + 1];
+        if (!sig) return;
+        gsap.to(p.querySelector('.paso__dentro'), {
+          scale: 0.94,
+          filter: 'brightness(0.5)',
+          ease: 'none',
+          scrollTrigger: { trigger: sig, start: 'top bottom', end: 'top top+=120', scrub: true },
+        });
+      });
+    });
+  }
+</script>

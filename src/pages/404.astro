@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+---
+<Base title="Página no encontrada | b-studio" description="Esta página no existe o ha cambiado de dirección." path="/404/" noindex sinCierre>
+  <section class="nf tema-dia" data-tema-banda="dia">
+    <div class="contenedor nf__dentro">
+      <p class="t-mono atenuado">Error 404</p>
+      <h1 class="t-1">Este tabique ya no está.</h1>
+      <p class="t-4">La página que buscas no existe o ha cambiado de dirección con la web nueva. Prueba por aquí:</p>
+      <div class="nf__acciones">
+        <a class="boton" href="/proyectos/">Ver proyectos<Icono nombre="arrow-right" /></a>
+        <a class="boton boton--linea" href="/servicios/">Servicios</a>
+        <a class="enlace" href="/">Volver al inicio<Icono nombre="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--cab);
+  }
+  .nf__dentro {
+    display: grid;
+    gap: 22px;
+  }
+  .nf__dentro .t-4 {
+    max-width: 40ch;
+    color: var(--texto-2);
+  }
+  .nf__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+</style>

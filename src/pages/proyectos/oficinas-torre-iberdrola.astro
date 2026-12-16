@@ -1,0 +1,308 @@
+---
+// Las oficinas de b-studio en la Torre Iberdrola, juntas en una página (fusión de 9 fichas antiguas; ver seo/redirecciones.md).
+// La cabecera dibuja con el scroll el plano de la planta 19 de su ficha (vectorizado con herramientas/plano.py).
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Galeria from '../../components/Galeria.astro';
+import Icono from '../../components/Icono.astro';
+import { porSlug, fotosDe } from '../../data/proyectos';
+import { proyectoNode } from '../../lib/seo';
+
+const conFotos = (slug: string) => porSlug(slug)!;
+const fmt = (n: number) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+const plantas = [
+  { id: 'planta-21', planta: 21, anio: 2014, quien: 'Uría Menéndez', m2: 1006, trabajo: 'Proyecto de ejecución y dirección de obra', p: conFotos('oficinas-uria-menendez-torre-iberdrola') },
+  { id: 'planta-19', planta: 19, anio: 2018, quien: 'despachos y módulos diáfanos', trabajo: 'Compartimentación en despachos y dos módulos diáfanos, con su pasillo', p: conFotos('despachos-planta-19-torre-iberdrola') },
+  { id: 'planta-18', planta: 18, anio: 2016, quien: 'Accenture', m2: 630, trabajo: 'Proyecto de ejecución y dirección de obra de los departamentos 1, 4 y 5', p: conFotos('oficinas-accenture-torre-iberdrola') },
+  { id: 'planta-16', planta: 16, anio: 2015, quien: 'IBM', m2: 1100, trabajo: 'Proyecto de ejecución y dirección de obra de la planta completa', p: conFotos('oficinas-planta-16-torre-iberdrola') },
+  { id: 'planta-14', planta: 14, anio: 2019, quien: 'la planta entera, con proyecto de AECOM', m2: 1125, trabajo: 'Adaptación del proyecto de AECOM para tramitar las licencias, dirección de obra y documentación «as built»', nota: 'Sin fotos por política de confidencialidad de la empresa.' },
+  { id: 'planta-14-accenture', planta: 14, anio: 2015, quien: 'Accenture, departamento 4', m2: 166, trabajo: 'Proyecto de ejecución y dirección de obra', nota: 'Sin fotos por privacidad del cliente.' },
+  { id: 'planta-10', planta: 10, anio: 2017, quien: 'Zurich', m2: 350, trabajo: 'Acondicionamiento de un módulo ampliado para la delegación de Zurich en Bilbao', p: conFotos('oficinas-zurich-torre-iberdrola') },
+  { id: 'planta-5', planta: 5, anio: 2017, quien: 'Schneider Electric', m2: 1238, trabajo: 'Vuelta al estado original de dos módulos y acondicionamiento de los otros tres: proyecto de ejecución y dirección de obra', nota: 'Sin fotos por petición expresa del cliente.' },
+];
+const path = '/proyectos/oficinas-torre-iberdrola/';
+const portada = fotosDe('uria')[0];
+const og = await getImage({ src: portada, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const title = 'Oficinas en la Torre Iberdrola: ocho encargos | b-studio';
+const description = 'Ocho encargos de oficinas en siete plantas de la Torre Iberdrola (2014 a 2019): Uría Menéndez, Accenture, IBM, Zurich y Schneider. Proyecto y dirección de obra.';
+const crumbs = [{ name: 'Proyectos', path: '/proyectos/' }, { name: 'Oficinas en la Torre Iberdrola', path }];
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  ogImage={og.src}
+  ogImageAlt="Sala de reuniones en la planta 21 de la Torre Iberdrola con vistas sobre Bilbao"
+  temaCabecera="noche"
+  crumbs={crumbs}
+  schema={[proyectoNode({ path, name: 'Oficinas en la Torre Iberdrola', description, image: og.src, lugar: 'Torre Iberdrola, Bilbao', fin: '2019', tipo: 'Reforma de interiores, oficinas' })]}
+>
+  <section class="torre-cab tema-noche" data-tema-banda="noche" data-torre>
+    <div class="torre-cab__pin" data-torre-pin>
+      <div class="torre-cab__plano" aria-hidden="true" data-plano>
+        <img src="/planos/torre-iberdrola-planta-19.svg" alt="" width="2959" height="2023" loading="eager" data-plano-img />
+      </div>
+      <div class="contenedor torre-cab__dentro">
+        <Migas crumbs={crumbs} />
+        <h1 class="t-1 titular-animado torre-cab__titulo" data-torre-titulo>
+          <span class="linea-mascara"><span>Oficinas en la</span></span>
+          <span class="linea-mascara"><span>Torre Iberdrola.</span></span>
+        </h1>
+        <p class="t-4 torre-cab__sub" data-aparece>Ocho encargos en siete plantas del edificio más alto de Bilbao, entre 2014 y 2019: proyectos de ejecución y dirección de obra para Uría Menéndez, Accenture, IBM, Zurich o Schneider Electric, y la gestión de licencias de una planta entera.</p>
+        <p class="t-s atenuado torre-cab__pie" data-aparece>Al fondo, el plano de la planta 19 dibujado por b-studio, con los despachos nuevos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="torre-indice tema-noche" data-tema-banda="noche" aria-label="Plantas">
+    <div class="contenedor">
+      <ol class="torre-indice__lista">
+        {plantas.map((pl, i) => (
+          <li data-aparece style={`--i:${i % 4}`}>
+            <a href={`#${pl.id}`}>
+              <span class="torre-indice__n">{pl.planta}</span>
+              <span class="torre-indice__quien">{pl.quien.charAt(0).toUpperCase() + pl.quien.slice(1)}</span>
+              <span class="t-s atenuado">{pl.m2 ? `${fmt(pl.m2)} m² · ` : ''}{pl.anio}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {plantas.map((pl, i) => (
+    <section id={pl.id} class:list={['planta seccion', i % 2 ? 'tema-dia-2' : 'tema-dia']} data-tema-banda="dia" aria-labelledby={`${pl.id}-t`}>
+      <div class="contenedor">
+        <div class="planta__cab">
+          <p class="planta__n" aria-hidden="true" data-n={pl.planta}></p>
+          <div class="planta__texto">
+            <h2 id={`${pl.id}-t`} class="t-2">Planta {pl.planta}: {pl.quien}</h2>
+            <p class="t-4">{pl.trabajo}.</p>
+            <ul class="planta__datos t-s">
+              {pl.m2 && <li>{fmt(pl.m2)} m²</li>}
+              <li>{pl.p?.fechas ?? pl.anio}</li>
+              {pl.p?.equipo?.map((e) => <li>{e}</li>)}
+              {pl.p?.fotos && <li>Fotos: {pl.p.fotos}</li>}
+            </ul>
+            {pl.p && pl.p.respuesta.map((r) => <p class="t-cuerpo">{r}</p>)}
+            {pl.nota && <p class="planta__nota t-s">{pl.nota}</p>}
+          </div>
+        </div>
+        {pl.p && (
+          <div class="planta__galeria">
+            <Galeria fotos={fotosDe(pl.p.clave)} proyecto={pl.p} nombre={`Planta ${pl.planta} de la Torre Iberdrola`} />
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="tema-dia seccion" data-tema-banda="dia">
+    <div class="contenedor torre-fin">
+      <p class="t-3">¿Una oficina o un local que adaptar?</p>
+      <a class="boton" href="/servicios/reforma-oficinas-bilbao/">Reforma de oficinas<Icono nombre="arrow-right" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .torre-cab {
+    position: relative;
+    height: 185dvh;
+  }
+  .torre-cab__pin {
+    position: sticky;
+    top: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .torre-cab {
+      height: auto;
+    }
+    .torre-cab__pin {
+      position: relative;
+    }
+  }
+  .torre-cab__plano {
+    position: absolute;
+    inset: calc(var(--cab) + 2vh) 4vw 4vh 30vw;
+    display: grid;
+    place-items: center;
+    opacity: 0.85;
+  }
+  .torre-cab__plano img,
+  .torre-cab__plano :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .torre-cab__plano :global(svg) {
+    color: var(--blanco);
+  }
+  .torre-cab__dentro {
+    position: relative;
+    display: grid;
+    gap: 20px;
+    padding-top: calc(var(--cab) + 40px);
+    padding-bottom: clamp(40px, 7vh, 80px);
+  }
+  .torre-cab .migas ol {
+    color: rgba(251, 251, 250, 0.7);
+  }
+  .torre-cab__titulo {
+    max-width: 9em;
+  }
+  .torre-cab__sub {
+    max-width: 38ch;
+    color: rgba(251, 251, 250, 0.86);
+  }
+  .torre-cab__dentro {
+    background: linear-gradient(90deg, rgba(15, 16, 17, 0.9) 0%, rgba(15, 16, 17, 0.6) 40%, rgba(15, 16, 17, 0) 70%);
+  }
+  .torre-indice {
+    padding-bottom: var(--seccion);
+  }
+  .torre-indice__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .torre-indice__lista a {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: padding 0.4s var(--ease), color 0.3s;
+  }
+  .torre-indice__lista a:hover {
+    padding-left: 12px;
+    color: var(--luz);
+  }
+  .torre-indice__n {
+    font-family: var(--mono);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    letter-spacing: -0.03em;
+    color: var(--luz);
+  }
+  .torre-indice__quien {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    font-stretch: 86%;
+    letter-spacing: -0.02em;
+  }
+  .planta__cab {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(24px, 5vw, 96px);
+    align-items: start;
+  }
+  .planta__n::before {
+    content: attr(data-n);
+  }
+  .planta__n {
+    font-size: clamp(6rem, 18vw, 16rem);
+    font-weight: 500;
+    font-stretch: 78%;
+    letter-spacing: -0.06em;
+    line-height: 0.78;
+    color: var(--texto);
+    opacity: 0.12;
+  }
+  .planta__texto {
+    display: grid;
+    gap: 16px;
+    max-width: 62ch;
+  }
+  .planta__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    color: var(--texto-2);
+  }
+  .planta__nota {
+    padding-left: 14px;
+    border-left: 3px solid var(--luz);
+  }
+  .planta__galeria {
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .torre-fin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  @media (max-width: 860px) {
+    .torre-cab__plano {
+      inset: calc(var(--cab) + 8px) 4vw 45vh;
+    }
+    .planta__cab {
+      grid-template-columns: 1fr;
+    }
+    .torre-indice__lista a {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .torre-indice__lista a .t-s {
+      grid-column: 2;
+    }
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { gsap } from 'gsap';
+  gsap.registerPlugin(ScrollTrigger);
+  const s = document.querySelector<HTMLElement>('[data-torre]');
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (s) {
+    setTimeout(() => s.querySelectorAll('[data-torre-titulo], [data-aparece]').forEach((el) => el.classList.add('visto')), 60);
+    const caja = s.querySelector<HTMLElement>('[data-plano]')!;
+    if (!reducido) {
+      // el plano se sustituye por su SVG en línea para dibujar cada trazo. El «pin» es CSS (sticky): la página no cambia de alto
+      fetch('/planos/torre-iberdrola-planta-19.svg')
+        .then((r) => r.text())
+        .then((txt) => {
+          caja.innerHTML = txt;
+          const svg = caja.querySelector('svg')!;
+          svg.setAttribute('stroke', 'currentColor');
+          const trazos = [...svg.querySelectorAll<SVGPathElement>('path')];
+          const largos = trazos.map((p) => p.getTotalLength());
+          // cada trazo empieza a dibujarse en un momento distinto (de dentro afuera según su posición)
+          const cajaSvg = svg.viewBox.baseVal;
+          const inicio = trazos.map((p) => {
+            const b = p.getBBox();
+            const dx = (b.x + b.width / 2) / cajaSvg.width - 0.5;
+            const dy = (b.y + b.height / 2) / cajaSvg.height - 0.5;
+            return Math.min(1, Math.hypot(dx, dy) * 1.2) * 0.45;
+          });
+          const pintar = (t: number) => {
+            for (let i = 0; i < trazos.length; i++) {
+              const k = Math.max(0, Math.min(1, (t - inicio[i]) / 0.55));
+              trazos[i].style.strokeDashoffset = String(largos[i] * (1 - k));
+            }
+          };
+          trazos.forEach((p, i) => (p.style.strokeDasharray = String(largos[i])));
+          // al cargar se dibuja una parte sola; el scroll termina el plano
+          const estado = { t: 0, scroll: 0 };
+          const aplicar = () => pintar(Math.max(estado.t, estado.scroll));
+          gsap.to(estado, { t: 0.55, duration: 2.4, ease: 'power2.out', onUpdate: aplicar });
+          ScrollTrigger.create({
+            trigger: s,
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: (st) => {
+              estado.scroll = 0.55 + st.progress * 0.45;
+              if (st.progress > 0) aplicar();
+            },
+          });
+        })
+        .catch(() => {});
+    }
+  }
+</script>

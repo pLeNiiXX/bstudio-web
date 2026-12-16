@@ -1,0 +1,100 @@
+---
+// Índice de guías: preguntas reales antes de reformar (de «Más preguntas» de Google), respondidas por una arquitecta.
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import { GUIAS } from '../../data/guias';
+import { abs } from '../../lib/seo';
+const path = '/guias/';
+const crumbs = [{ name: 'Guías', path }];
+const title = 'Guías para reformar y rehabilitar en Bilbao | b-studio';
+const description = 'Licencias, precios, ayudas, ITE y pisos con estructura de madera: guías de un estudio de arquitectura con obra en Bilbao, actualizadas para 2026.';
+const lista = { '@type': 'ItemList', '@id': abs(path) + '#guias', itemListElement: GUIAS.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/guias/${g.slug}/`), name: g.h1 })) };
+---
+<Base title={title} description={description} path={path} pageType="CollectionPage" crumbs={crumbs} schema={[lista]}>
+  <section class="tema-dia guias-cab" data-tema-banda="dia">
+    <div class="contenedor">
+      <Migas crumbs={crumbs} />
+      <h1 class="t-0 titular-animado"><span class="linea-mascara"><span>Guías.</span></span></h1>
+      <p class="t-4 guias-cab__sub" data-aparece>Lo que conviene saber antes de reformar o rehabilitar en Bilbao, contado por un estudio que lo vive en obra.</p>
+    </div>
+  </section>
+  <section class="tema-dia guias" data-tema-banda="dia" aria-label="Lista de guías">
+    <div class="contenedor">
+      <ol class="guias__lista">
+        {GUIAS.map((g, i) => (
+          <li data-aparece style={`--i:${i % 3}`}>
+            <a href={`/guias/${g.slug}/`}>
+              <span class="guias__t">{g.h1}</span>
+              <span class="guias__r t-s">{g.description}</span>
+              <span class="guias__min t-mono atenuado">{g.lectura} min</span>
+              <Icono nombre="arrow-right" class="guias__flecha" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .guias-cab {
+    padding-top: calc(var(--cab) + clamp(40px, 7vw, 96px));
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .guias-cab h1 {
+    margin-top: 20px;
+  }
+  .guias-cab__sub {
+    max-width: 46ch;
+    margin-top: 20px;
+    color: var(--texto-2);
+  }
+  .guias {
+    padding-bottom: var(--seccion);
+  }
+  .guias__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .guias__lista a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 64px 22px;
+    gap: 24px;
+    align-items: baseline;
+    padding-block: clamp(22px, 2.6vw, 34px);
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: padding 0.45s var(--ease);
+  }
+  .guias__lista a:hover {
+    padding-left: 12px;
+  }
+  .guias__t {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    font-stretch: 86%;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  .guias__r {
+    color: var(--texto-2);
+  }
+  .guias__lista :global(.guias__flecha) {
+    width: 20px;
+    height: 20px;
+    align-self: center;
+  }
+  @media (max-width: 860px) {
+    .guias__lista a {
+      grid-template-columns: minmax(0, 1fr) 20px;
+      gap: 8px 14px;
+    }
+    .guias__r,
+    .guias__min {
+      grid-column: 1;
+    }
+    .guias__lista :global(.guias__flecha) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+// Wordmark «b-studio» vectorial (el de su web actual), en currentColor.
+import logo from '../data/logo.json';
+interface Props { class?: string; titulo?: boolean }
+const { class: cls = '', titulo = true } = Astro.props;
+---
+<svg class={`logo ${cls}`} viewBox={logo.viewBox} role={titulo ? 'img' : undefined} aria-label={titulo ? 'b-studio' : undefined} aria-hidden={titulo ? undefined : 'true'} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+  {logo.paths.map((d) => <path d={d} />)}
+</svg>
+<style>
+  .logo { height: auto; }
+</style>

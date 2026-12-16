@@ -1,0 +1,157 @@
+---
+// «Lo que nos pidieron»: cinco encargos reales y cómo se resolvieron. Las fotos cambian a medida que se lee (escritorio)
+// o van con cada encargo (móvil). Peticiones y respuestas resumidas de las fichas de cada proyecto.
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { porSlug, fotosDe, urlDe } from '../../data/proyectos';
+
+const lista = [
+  { slug: 'reforma-integral-piso-libreria', foto: 1, pide: 'Sitio para todos los libros.', hace: 'Una librería que recorre la entrada y el salón, un despacho y una cocina separada por un cierre de vidrio.' },
+  { slug: 'reforma-cocina-salon-bilbao', foto: 0, pide: 'La cocina cerrada, pero un salón más grande.', hace: 'La cocina se asoma al salón por una ventana interior. El salón ganó tanto sitio que cabe una voltereta.' },
+  { slug: 'reforma-casa-jardin-getxo', foto: 2, pide: 'Adaptar la casa a sus nuevos dueños.', hace: 'Un cierre metálico entre cocina y salón con una parte móvil: al abrirla, el comedor se amplía.' },
+  { slug: 'reforma-piso-mirador-bilbao', foto: 0, pide: 'Aprovechar mejor una casa con mucha luz.', hace: 'Salón, cocina y comedor en un solo espacio, y una mesa de trabajo en el mirador del dormitorio. Tres meses y medio de obra.' },
+  { slug: 'reforma-piso-molduras-originales-bilbao', foto: 0, pide: 'No perder lo que la casa tenía.', hace: 'Molduras, suelo del baño y lavabo originales recuperados. Cuatro meses de obra, sin grandes desviaciones de presupuesto.' },
+].map((e) => {
+  const p = porSlug(e.slug)!;
+  return { ...e, p, img: fotosDe(p.clave)[e.foto], alt: p.alts[e.foto] ?? p.alts[0] };
+});
+---
+<section class="encargos tema-dia" data-tema-banda="dia" aria-labelledby="encargos-titulo" data-encargos>
+  <div class="contenedor">
+    <header class="encargos__cab">
+      <h2 id="encargos-titulo" class="t-1 titular-animado"><span class="linea-mascara"><span>Lo que nos pidieron.</span></span></h2>
+      <p class="t-4 atenuado" data-aparece>Cinco casas, cinco encargos distintos. Y cómo se resolvieron.</p>
+    </header>
+    <div class="encargos__rejilla">
+      <div class="encargos__fotos" aria-hidden="true">
+        <div class="encargos__pila">
+          {lista.map((e, i) => (
+            <div class:list={['encargos__foto foto', { activa: i === 0 }]} data-foto={i}>
+              <Image src={e.img} alt="" widths={[640, 960, 1400]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <ol class="encargos__lista">
+        {lista.map((e, i) => (
+          <li class="encargo" data-encargo={i}>
+            <div class="encargo__foto foto">
+              <Image src={e.img} alt={e.alt} widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
+            </div>
+            <p class="encargo__pide t-3">{e.pide}</p>
+            <p class="encargo__hace t-cuerpo">{e.hace}</p>
+            <a class="enlace t-s" href={urlDe(e.p)}>Ver el proyecto<Icono nombre="arrow-right" /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .encargos {
+    padding-bottom: var(--seccion);
+  }
+  .encargos__cab {
+    display: grid;
+    gap: 14px;
+    max-width: 52rem;
+    margin-bottom: clamp(32px, 5vw, 72px);
+  }
+  .encargos__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(32px, 5vw, 88px);
+  }
+  .encargos__fotos {
+    position: relative;
+  }
+  .encargos__pila {
+    position: sticky;
+    top: calc(var(--cab) + 24px);
+    height: calc(100dvh - var(--cab) - 48px);
+    max-height: 860px;
+  }
+  .encargos__foto {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity 0.8s var(--ease),
+      transform 1.4s var(--ease);
+  }
+  .encargos__foto.activa {
+    opacity: 1;
+    transform: none;
+  }
+  .encargos__lista {
+    display: grid;
+  }
+  .encargo {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    min-height: 78dvh;
+    padding-block: 32px;
+    border-top: 1px solid var(--linea);
+  }
+  .encargo:first-child {
+    border-top: 0;
+  }
+  .encargo__foto {
+    display: none;
+  }
+  .encargo__pide {
+    max-width: 14em;
+  }
+  .encargo .enlace {
+    width: fit-content;
+  }
+  .js .encargo {
+    opacity: 0.45;
+    transition: opacity 0.6s var(--ease);
+  }
+  .js .encargo.activa {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .encargos__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .encargos__fotos {
+      display: none;
+    }
+    .encargo {
+      min-height: 0;
+      padding-block: 28px 40px;
+    }
+    .encargo__foto {
+      display: block;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 8px;
+    }
+    .js .encargo {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const s = document.querySelector<HTMLElement>('[data-encargos]');
+  if (s) {
+    const items = [...s.querySelectorAll<HTMLElement>('[data-encargo]')];
+    const fotos = [...s.querySelectorAll<HTMLElement>('[data-foto]')];
+    const activar = (i: number) => {
+      items.forEach((el, k) => el.classList.toggle('activa', k === i));
+      fotos.forEach((el, k) => el.classList.toggle('activa', k === i));
+    };
+    activar(0);
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && activar(items.indexOf(e.target as HTMLElement))),
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+    items.forEach((el, i) => el.addEventListener('focusin', () => activar(i)));
+  }
+</script>

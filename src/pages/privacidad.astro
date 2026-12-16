@@ -1,0 +1,21 @@
+---
+// Política de privacidad (RGPD y LOPDGDD). Sin newsletter ni analítica: solo el contacto.
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Política de privacidad | b-studio" description="Cómo trata b-studio los datos de quien escribe desde su web: responsable, finalidad, base legal, conservación, destinatarios y cómo ejercer tus derechos." path="/privacidad/" h1="Política de privacidad" actualizado="4 de octubre de 2026">
+  <h2>Responsable</h2>
+  <p>{SITE.arquitecta} (b-studio), {SITE.direccion.calle}, {SITE.direccion.cp} {SITE.direccion.ciudad}. Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Qué datos tratamos y para qué</h2>
+  <p>Los que nos das al escribirnos por correo, por teléfono o con el formulario de contacto (nombre, correo, teléfono y lo que nos cuentes de tu proyecto). Los usamos para responderte, preparar un presupuesto y, si nos haces el encargo, gestionarlo.</p>
+  <h2>Base legal</h2>
+  <p>Tu consentimiento al escribirnos y, si llegamos a un acuerdo, la ejecución del contrato o de las medidas previas a él.</p>
+  <h2>Cuánto tiempo los guardamos</h2>
+  <p>Mientras dure la conversación o el encargo y, después, durante los plazos que exija la ley (por ejemplo, la responsabilidad profesional o las obligaciones fiscales).</p>
+  <h2>Con quién se comparten</h2>
+  <p>Con nadie, salvo obligación legal. Los proveedores que alojan la web y el correo actúan como encargados del tratamiento y solo los tratan para prestar su servicio.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento, limitarlo o pedir su portabilidad escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Si crees que no se han atendido bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+  <h2>Formulario de contacto</h2>
+  <p>El formulario de esta web no guarda nada en ningún servidor: prepara un correo con lo que escribes y lo abre en tu programa de correo para que lo envíes tú.</p>
+</Legal>

@@ -1,0 +1,275 @@
+---
+// Página de cada caso: portada a sangre, ficha técnica, encargo y respuesta, galería, créditos y proyectos relacionados.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Galeria from '../../components/Galeria.astro';
+import Icono from '../../components/Icono.astro';
+import { TODOS, fotosDe, TIPOS, urlDe, type Proyecto } from '../../data/proyectos';
+import { SERVICIOS } from '../../data/servicios';
+import { proyectoNode } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return TODOS.filter((p) => !p.enlace).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+interface Props { p: Proyecto }
+const { p } = Astro.props;
+const fotos = fotosDe(p.clave);
+const [portada, ...resto] = fotos;
+const og = await getImage({ src: portada, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const path = `/proyectos/${p.slug}/`;
+const servicio = SERVICIOS.find((s) => s.slug === p.servicio);
+const relacionados = TODOS.filter((o) => o.slug !== p.slug &&  (o.servicio === p.servicio || o.tipo === p.tipo))
+  .sort((a, b) => Number(Boolean(a.archivo)) - Number(Boolean(b.archivo)) || Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)) || b.anio - a.anio)
+  .slice(0, 3);
+const ficha = [
+  p.lugar && { k: 'Lugar', v: [p.barrio, p.lugar].filter(Boolean).join(', ') },
+  { k: 'Trabajo', v: p.trabajo },
+  { k: 'Fechas', v: p.fechas },
+  p.m2 && { k: 'Superficie', v: `${new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(p.m2)} m²` },
+  p.fotos && { k: 'Fotografía', v: p.fotos },
+].filter(Boolean) as { k: string; v: string }[];
+const titleTag = p.seoTitle ?? (`${p.titulo} | b-studio`.length <= 60 ? `${p.titulo} | b-studio` : p.titulo);
+---
+<Base
+  title={titleTag}
+  description={p.description}
+  path={path}
+  ogImage={og.src}
+  ogImageAlt={p.alts[0]}
+  temaCabecera="noche"
+  crumbs={[{ name: 'Proyectos', path: '/proyectos/' }, { name: p.nombre, path }]}
+  schema={[proyectoNode({ path, name: p.titulo, description: p.description, image: og.src, lugar: [p.barrio, p.lugar].filter(Boolean).join(', ') || undefined, fin: String(p.anio), tipo: p.trabajo, autor: p.autor })]}
+>
+  <section class="caso-cab tema-noche" data-tema-banda="noche">
+    <div class="caso-cab__foto">
+      <Image src={portada} alt={p.alts[0]} widths={[768, 1280, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" data-paralaje="0.08" />
+    </div>
+    <div class="contenedor caso-cab__dentro">
+      <Migas crumbs={[{ name: 'Proyectos', path: '/proyectos/' }, { name: p.nombre, path }]} />
+      <p class="t-mono caso-cab__tipo">{TIPOS[p.tipo]} · {p.anio}</p>
+      <h1 class="t-2 titular-animado caso-cab__titulo"><span class="linea-mascara"><span>{p.titulo}</span></span></h1>
+    </div>
+  </section>
+
+  <section class="caso tema-dia seccion" data-tema-banda="dia">
+    <div class="contenedor">
+      <p class="caso__lema t-1" data-aparece>{p.lema}</p>
+      <div class="caso__rejilla">
+        <dl class="caso__ficha" data-aparece>
+          {ficha.map((f) => (
+            <div><dt class="t-mono atenuado">{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+          {p.equipo && (
+            <div><dt class="t-mono atenuado">Equipo</dt><dd>{p.equipo.map((e) => <span class="caso__equipo">{e}</span>)}</dd></div>
+          )}
+        </dl>
+        <div class="caso__texto">
+          <h2 class="t-mono atenuado">El encargo</h2>
+          <p class="t-4" data-aparece>{p.encargo}</p>
+          <h2 class="t-mono atenuado caso__h2">Lo que se hizo</h2>
+          {p.respuesta.map((r, i) => <p class="t-cuerpo" data-aparece style={`--i:${i}`}>{r}</p>)}
+          {p.detalle && <p class="caso__detalle t-4" data-aparece>{p.detalle}</p>}
+          {servicio && (
+            <a class="enlace caso__servicio" href={`/servicios/${servicio.slug}/`} data-aparece>{servicio.enlace}<Icono nombre="arrow-right" /></a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {resto.length > 0 && (
+    <section class="tema-dia caso-galeria" data-tema-banda="dia" aria-label={`Fotos de ${p.nombre}`}>
+      <div class="contenedor">
+        <Galeria fotos={resto} proyecto={p} desde={1} />
+      </div>
+    </section>
+  )}
+
+  {p.antes && (
+    <section class="tema-dia-2 seccion caso-antes" data-tema-banda="dia" aria-labelledby="antes-titulo">
+      <div class="contenedor">
+        <h2 id="antes-titulo" class="t-2" data-aparece>Así estaba.</h2>
+        <ul class="caso-antes__lista">
+          {fotosDe(p.antes).map((f, i) => (
+            <li class="foto" data-aparece style={`--i:${i}`}>
+              <Image src={f} alt={`${p.nombre}: estado inicial antes de la obra (${i + 1})`} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 33vw" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {relacionados.length > 0 && (
+    <section class="tema-dia seccion relacionados" data-tema-banda="dia" aria-labelledby="rel-titulo">
+      <div class="contenedor">
+        <div class="relacionados__cab">
+          <h2 id="rel-titulo" class="t-2">Más proyectos así.</h2>
+          <a class="enlace" href="/proyectos/">Todos los proyectos<Icono nombre="arrow-right" /></a>
+        </div>
+        <ul class="relacionados__lista">
+          {relacionados.map((r, i) => (
+            <li data-aparece style={`--i:${i}`}>
+              <a href={urlDe(r)}>
+                <span class="foto"><Image src={fotosDe(r.clave)[0]} alt={r.alts[0]} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 33vw" loading="lazy" /></span>
+                <span class="relacionados__nombre">{r.lema}</span>
+                <span class="t-s atenuado">{r.nombre}{r.lugar ? ` · ${r.barrio ?? r.lugar}` : ''}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .caso-cab {
+    position: relative;
+    min-height: min(92dvh, 980px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .caso-cab__foto {
+    position: absolute;
+    inset: -8% 0;
+    z-index: -1;
+  }
+  .caso-cab__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .caso-cab__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(15, 16, 17, 0.55) 0%, rgba(15, 16, 17, 0) 24%),
+      linear-gradient(0deg, rgba(15, 16, 17, 0.92) 0%, rgba(15, 16, 17, 0.62) 45%, rgba(15, 16, 17, 0) 75%);
+  }
+  .caso-cab__dentro {
+    display: grid;
+    gap: 18px;
+    padding-top: calc(var(--cab) + 32px);
+    padding-bottom: clamp(32px, 6vh, 64px);
+  }
+  .caso-cab .migas ol {
+    color: rgba(251, 251, 250, 0.92);
+  }
+  .caso-cab__tipo {
+    color: var(--luz);
+  }
+  .caso-cab__titulo {
+    max-width: 18em;
+  }
+  .caso__lema {
+    max-width: 16em;
+  }
+  .caso__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 112px);
+    margin-top: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+  .caso__ficha {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--linea);
+    position: sticky;
+    top: calc(var(--cab) + 24px);
+  }
+  .caso__ficha > div {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--linea);
+    font-size: var(--fs-s);
+  }
+  .caso__equipo {
+    display: block;
+  }
+  .caso__texto {
+    display: grid;
+    gap: 16px;
+    max-width: 62ch;
+  }
+  .caso__h2 {
+    margin-top: 24px;
+  }
+  .caso__detalle {
+    margin-top: 16px;
+    padding-left: 18px;
+    border-left: 3px solid var(--luz);
+  }
+  .caso__servicio {
+    margin-top: 16px;
+    width: fit-content;
+  }
+  .caso-galeria {
+    padding-bottom: var(--seccion);
+  }
+  .caso-antes__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .caso-antes__lista .foto {
+    aspect-ratio: 3 / 4;
+  }
+  .caso-antes__lista img {
+    filter: grayscale(1);
+  }
+  .relacionados__cab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .relacionados__lista {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .relacionados__lista a {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .relacionados__lista .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .relacionados__lista li:first-child .foto {
+    aspect-ratio: 4 / 3.2;
+  }
+  .relacionados__nombre {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .relacionados__lista a:hover .relacionados__nombre {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  @media (max-width: 860px) {
+    .caso__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .caso__ficha {
+      position: static;
+    }
+    .relacionados__lista,
+    .caso-antes__lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

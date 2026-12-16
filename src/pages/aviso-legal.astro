@@ -1,0 +1,25 @@
+---
+// Aviso legal (LSSI, art. 10). Titular y NIF del aviso legal actual de b-studio.es.
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site';
+---
+<Legal title="Aviso legal | b-studio" description="Aviso legal de b-studio, estudio de arquitectura de Irati Burgués Asteasu en Bilbao: titular, contacto, profesión regulada y condiciones de uso." path="/aviso-legal/" h1="Aviso legal" actualizado="4 de octubre de 2026">
+  <h2>Titular de la web</h2>
+  <dl>
+    <dt>Titular</dt><dd>{SITE.arquitecta}, con el nombre comercial b-studio</dd>
+    <dt>NIF</dt><dd>78894825H</dd>
+    <dt>Domicilio</dt><dd>{SITE.direccion.calle}, {SITE.direccion.cp} {SITE.direccion.ciudad} ({SITE.direccion.provincia})</dd>
+    <dt>Correo electrónico</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    <dt>Teléfono</dt><dd><a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a></dd>
+  </dl>
+  <h2>Profesión regulada</h2>
+  <p>La titular ejerce la profesión de arquitecta, con título expedido en España por la Escuela Técnica Superior de Arquitectura de San Sebastián (UPV/EHU). Está colegiada en el Colegio Oficial de Arquitectos Vasco-Navarro (COAVN), Delegación en Bizkaia, y su ejercicio se rige por la normativa de atribuciones profesionales de la arquitectura, los estatutos del COAVN y su código deontológico, que pueden consultarse en <a href="https://www.coavn.org" rel="noopener">coavn.org</a>.</p>
+  <h2>Uso de la web</h2>
+  <p>Esta web informa sobre los servicios de arquitectura de b-studio y muestra proyectos realizados. Quien la visita se compromete a hacer un uso lícito de ella y de sus contenidos.</p>
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, planos y diseños de esta web son de b-studio. Las fotografías son de sus autores, citados en cada proyecto cuando corresponde. No se pueden copiar, distribuir ni modificar sin autorización.</p>
+  <h2>Responsabilidad</h2>
+  <p>b-studio procura que la información de esta web sea correcta y esté actualizada, pero no se responsabiliza de errores puntuales ni del uso que terceros hagan de ella. Las guías tienen carácter informativo y no sustituyen el estudio de cada caso concreto. Los enlaces a otras webs se ofrecen por utilidad y b-studio no responde de sus contenidos.</p>
+  <h2>Legislación aplicable</h2>
+  <p>Estas condiciones se rigen por la legislación española.</p>
+</Legal>

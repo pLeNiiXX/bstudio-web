@@ -1,0 +1,365 @@
+---
+// Contacto. El formulario no envía nada a ningún servidor: arma el correo y abre el programa de correo de quien escribe.
+// Cuando haya un servicio de formularios (FORM_ENDPOINT), se cambia `endpoint` y el envío pasa a ser directo.
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Icono from '../components/Icono.astro';
+import { SITE } from '../data/site';
+
+const path = '/contacto/';
+const crumbs = [{ name: 'Contacto', path }];
+const title = 'Contacto y presupuesto: arquitecta en Bilbao | b-studio';
+const description = 'Cuéntanos tu reforma o rehabilitación. Estudio en Hurtado de Amezaga 27, 8.º dpto. 7, Bilbao. Teléfono 676 432 827 o escribe a irati@b-studio.es.';
+const endpoint = '';
+const tipos = ['Reforma de piso o casa', 'Casa con estructura de madera / Casco Viejo', 'Local o clínica', 'Oficina', 'Edificio o comunidad', 'ITE, certificado o informe', 'Urbanismo / institución', 'Otra cosa'];
+const cuando = ['Lo antes posible', 'En los próximos 3 meses', 'Más adelante', 'Todavía no lo sé'];
+const contacto = { '@type': 'ContactPage', '@id': `${SITE.url}${path}#contacto`, about: { '@id': `${SITE.url}/#estudio` } };
+---
+<Base title={title} description={description} path={path} pageType="ContactPage" crumbs={crumbs} schema={[contacto]} sinCierre>
+  <section class="contacto tema-dia" data-tema-banda="dia">
+    <div class="contenedor contacto__rejilla">
+      <div class="contacto__info">
+        <Migas crumbs={crumbs} />
+        <h1 class="t-1 titular-animado"><span class="linea-mascara"><span>Cuéntanos</span></span> <span class="linea-mascara"><span>tu proyecto.</span></span></h1>
+        <p class="t-4 contacto__intro" data-aparece>Lo básico basta: dónde está, qué tienes y qué te gustaría. Te responde Irati.</p>
+        <dl class="contacto__datos" data-aparece style="--i:1">
+          <div><dt class="t-mono atenuado">Teléfono</dt><dd><a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a></dd></div>
+          <div><dt class="t-mono atenuado">Correo</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`mailto:${SITE.emailGeneral}`}>{SITE.emailGeneral}</a></dd></div>
+          <div><dt class="t-mono atenuado">Estudio</dt><dd>{SITE.direccion.edificio}, {SITE.direccion.calle}<br />{SITE.direccion.cp} {SITE.direccion.ciudad}<br /><a class="enlace t-s" href={SITE.mapa} rel="noopener" target="_blank">Cómo llegar<span class="sr-only"> (se abre en otra pestaña)</span><Icono nombre="arrow-up-right" /></a></dd></div>
+          <div><dt class="t-mono atenuado">Horario</dt><dd>{SITE.horario.map((h) => <span class="contacto__h">{h.dias}: {h.horas}</span>)}</dd></div>
+        </dl>
+      </div>
+
+      <form class="formulario" data-formulario method="post" action={`mailto:${SITE.email}`} enctype="text/plain" data-endpoint={endpoint} aria-describedby="form-nota">
+        <div class="campo campo--doble">
+          <div class="campo">
+            <label for="f-nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-required="true" />
+            <p class="campo__error" id="e-nombre" hidden>Escribe tu nombre.</p>
+          </div>
+          <div class="campo">
+            <label for="f-tel">Teléfono</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="f-email">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" />
+          <p class="campo__error" id="e-email" hidden>Escribe un correo válido, por ejemplo nombre@dominio.com.</p>
+        </div>
+        <fieldset class="campo">
+          <legend>¿Qué tienes entre manos?</legend>
+          <div class="chips">
+            {tipos.map((t, i) => (
+              <label class="chip"><input type="radio" name="tipo" value={t} checked={i === 0} /><span>{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="campo campo--doble">
+          <div class="campo">
+            <label for="f-lugar">Dónde está</label>
+            <input id="f-lugar" name="lugar" type="text" placeholder="Barrio o municipio" />
+          </div>
+          <div class="campo">
+            <label for="f-m2">Metros aproximados</label>
+            <input id="f-m2" name="metros" type="text" inputmode="numeric" placeholder="Por ejemplo, 80" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="f-cuando">¿Cuándo te gustaría empezar?</label>
+          <select id="f-cuando" name="cuando">
+            {cuando.map((c) => <option>{c}</option>)}
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-msg">Cuéntanos un poco más <span aria-hidden="true">*</span></label>
+          <textarea id="f-msg" name="mensaje" rows="5" required aria-required="true" placeholder="Qué te gustaría cambiar, cómo vives la casa, si ya tienes presupuesto…"></textarea>
+          <p class="campo__error" id="e-msg" hidden>Cuéntanos al menos qué te gustaría hacer.</p>
+        </div>
+        <div class="campo campo--check">
+          <label class="check"><input type="checkbox" name="privacidad" required aria-required="true" /><span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que b-studio use estos datos para responderme.</span></label>
+          <p class="campo__error" id="e-priv" hidden>Necesitamos tu permiso para responderte.</p>
+        </div>
+        <p class="t-s atenuado">Los campos con * son obligatorios.</p>
+        <button type="submit" class="boton boton--luz formulario__enviar">Enviar<Icono nombre="arrow-right" /></button>
+        <p class="t-s atenuado" id="form-nota">Al enviar se abrirá tu programa de correo con el mensaje ya escrito para {SITE.email}. Solo tienes que darle a enviar.</p>
+        <p class="formulario__ok t-4" role="status" tabindex="-1" hidden data-ok>Se ha abierto tu programa de correo con el mensaje escrito. Si no se ha abierto, escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o llama al {SITE.telefono}.</p>
+        <p class="formulario__ok formulario__ok--error t-4" role="alert" tabindex="-1" hidden data-error>No se ha podido enviar. Escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o llama al {SITE.telefono}.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contacto {
+    padding-top: calc(var(--cab) + clamp(40px, 6vw, 88px));
+    padding-bottom: var(--seccion);
+  }
+  .contacto__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .contacto__info {
+    display: grid;
+    gap: 24px;
+    position: sticky;
+    top: calc(var(--cab) + 24px);
+  }
+  .contacto__intro {
+    max-width: 34ch;
+    color: var(--texto-2);
+  }
+  .contacto__datos {
+    display: grid;
+    border-top: 1px solid var(--linea);
+  }
+  .contacto__datos > div {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--linea);
+  }
+  .contacto__datos a {
+    text-decoration: none;
+  }
+  .contacto__datos a:not(.enlace):hover {
+    text-decoration: underline;
+  }
+  .contacto__h {
+    display: block;
+  }
+  .formulario {
+    display: grid;
+    gap: 22px;
+    padding: clamp(24px, 3.4vw, 48px);
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+  }
+  @media (prefers-color-scheme: dark) {
+    .formulario {
+      background: #2e2f33;
+    }
+  }
+  .campo {
+    display: grid;
+    gap: 8px;
+    border: 0;
+    min-width: 0;
+  }
+  .campo--doble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .campo label,
+  .campo legend {
+    font-size: var(--fs-s);
+    font-weight: 550;
+  }
+  .campo legend {
+    margin-bottom: 10px;
+  }
+  .campo input[type='text'],
+  .campo input[type='email'],
+  .campo input[type='tel'],
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid rgba(18, 19, 20, 0.55);
+    background: transparent;
+    color: var(--texto);
+    border-radius: 0;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  @media (prefers-color-scheme: dark) {
+    .campo input[type='text'],
+    .campo input[type='email'],
+    .campo input[type='tel'],
+    .campo select,
+    .campo textarea {
+      border-color: rgba(241, 241, 238, 0.5);
+    }
+  }
+  .campo ::placeholder {
+    color: var(--texto-2);
+    opacity: 0.85;
+  }
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    outline: 2px solid var(--texto);
+    outline-offset: 1px;
+    border-color: var(--texto);
+  }
+  .campo [aria-invalid='true'] {
+    border-color: #b42318;
+  }
+  .campo__error {
+    font-size: var(--fs-xs);
+    color: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    .campo__error {
+      color: #ff8a80;
+    }
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--texto-2);
+    font-size: var(--fs-s);
+    font-weight: 450;
+    transition:
+      background 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .chip:hover span {
+    border-color: var(--texto);
+  }
+  .chip input:checked + span {
+    background: var(--texto);
+    color: var(--fondo);
+    border-color: var(--texto);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--texto);
+    outline-offset: 2px;
+  }
+  .check {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    font-size: var(--fs-s);
+    font-weight: 400 !important;
+  }
+  .check input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--tinta);
+  }
+  .check a {
+    color: var(--texto);
+  }
+  .formulario__enviar {
+    width: fit-content;
+  }
+  .formulario__ok {
+    padding: 16px 18px;
+    background: var(--luz);
+    color: var(--tinta);
+  }
+  .formulario__ok a {
+    color: var(--tinta);
+  }
+  .formulario__ok--error {
+    background: #fde7e4;
+  }
+  @media (max-width: 900px) {
+    .contacto__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .contacto__info {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .campo--doble {
+      grid-template-columns: 1fr;
+    }
+    .contacto__datos > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+
+<script>
+  import { SITE } from '../data/site';
+  const f = document.querySelector<HTMLFormElement>('[data-formulario]');
+  if (f) {
+    const err = (input: HTMLElement, id: string, mal: boolean) => {
+      input.setAttribute('aria-invalid', String(mal));
+      const p = document.getElementById(id);
+      if (p) {
+        p.hidden = !mal;
+        if (mal) input.setAttribute('aria-describedby', id);
+        else input.removeAttribute('aria-describedby');
+      }
+      return mal;
+    };
+    f.setAttribute('novalidate', '');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const nombre = f.querySelector<HTMLInputElement>('#f-nombre')!;
+      const email = f.querySelector<HTMLInputElement>('#f-email')!;
+      const msg = f.querySelector<HTMLTextAreaElement>('#f-msg')!;
+      const priv = f.querySelector<HTMLInputElement>('[name="privacidad"]')!;
+      const fallos = [
+        err(nombre, 'e-nombre', !nombre.value.trim()),
+        err(email, 'e-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())),
+        err(msg, 'e-msg', msg.value.trim().length < 5),
+        err(priv, 'e-priv', !priv.checked),
+      ];
+      const primero = [nombre, email, msg, priv][fallos.indexOf(true)];
+      if (primero) { primero.focus(); return; }
+      const lineas = [
+        `Nombre: ${d.get('nombre')}`,
+        `Correo: ${d.get('email')}`,
+        d.get('telefono') ? `Teléfono: ${d.get('telefono')}` : '',
+        `Tipo de proyecto: ${d.get('tipo')}`,
+        d.get('lugar') ? `Dónde: ${d.get('lugar')}` : '',
+        d.get('metros') ? `Metros: ${d.get('metros')}` : '',
+        `Cuándo: ${d.get('cuando')}`,
+        '',
+        String(d.get('mensaje')),
+      ].filter((l, i) => l !== '' || i === 7);
+      const endpoint = f.dataset.endpoint;
+      const ok = f.querySelector<HTMLElement>('[data-ok]')!;
+      const mal = f.querySelector<HTMLElement>('[data-error]')!;
+      ok.hidden = true;
+      mal.hidden = true;
+      if (endpoint) {
+        try {
+          const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(String(r.status));
+          ok.textContent = 'Recibido. Irati te responderá lo antes posible.';
+          ok.hidden = false;
+          ok.focus();
+        } catch {
+          mal.hidden = false;
+          mal.focus();
+        }
+        return;
+      }
+      const asunto = `Proyecto: ${d.get('tipo')}${d.get('lugar') ? ` en ${d.get('lugar')}` : ''}`;
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(lineas.join('\n'))}`;
+      ok.hidden = false;
+      ok.focus();
+    });
+  }
+</script>

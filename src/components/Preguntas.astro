@@ -1,0 +1,92 @@
+---
+// Preguntas frecuentes en acordeón nativo (<details>): se leen sin JS y el texto está en el HTML para Google.
+interface Props {
+  preguntas: { q: string; a: string }[];
+  titulo?: string;
+  tema?: 'dia' | 'dia-2';
+}
+const { preguntas, titulo = 'Preguntas frecuentes', tema = 'dia' } = Astro.props;
+const enlaces = (t: string) => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+---
+<section class={`preguntas tema-${tema} seccion`} data-tema-banda="dia" aria-labelledby="preguntas-titulo">
+  <div class="contenedor preguntas__rejilla">
+    <h2 id="preguntas-titulo" class="t-2" data-aparece>{titulo}</h2>
+    <div class="preguntas__lista">
+      {preguntas.map((p, i) => (
+        <details class="pregunta" data-aparece style={`--i:${i % 4}`}>
+          <summary>
+            <span class="t-4">{p.q}</span>
+            <span class="pregunta__signo" aria-hidden="true"></span>
+          </summary>
+          <p class="t-cuerpo" set:html={enlaces(p.a)} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .preguntas__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .preguntas__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .pregunta {
+    border-bottom: 1px solid var(--linea);
+  }
+  .pregunta summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-block: 22px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .pregunta summary::-webkit-details-marker {
+    display: none;
+  }
+  .pregunta summary:hover .t-4 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .pregunta__signo {
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .pregunta__signo::before,
+  .pregunta__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .pregunta__signo::after {
+    transform: rotate(90deg);
+  }
+  .pregunta[open] .pregunta__signo::after {
+    transform: rotate(0deg);
+  }
+  .pregunta p {
+    padding-bottom: 24px;
+  }
+  .pregunta p :global(a) {
+    color: var(--texto);
+  }
+  @media (max-width: 860px) {
+    .preguntas__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

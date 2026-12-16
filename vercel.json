@@ -1,0 +1,610 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/irati-burgues-asteasu",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/clientes",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/reforma-de-piso",
+      "destination": "/servicios/reforma-integral-pisos-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/local-comercial",
+      "destination": "/servicios/reforma-locales-clinicas-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/oficinas",
+      "destination": "/servicios/reforma-oficinas-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/edificacion",
+      "destination": "/servicios/rehabilitacion-edificios-bizkaia/",
+      "permanent": true
+    },
+    {
+      "source": "/proyectos/gestion-de-proyecto",
+      "destination": "/servicios/proyecto-licencia-direccion-obra/",
+      "permanent": true
+    },
+    {
+      "source": "/urbanismo",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/arquitectura-y-urbanismo",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/concursos",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/otros-proyectos",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guias/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/aviso-legal-y-politica-de-privacidad",
+      "destination": "/aviso-legal/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item",
+      "destination": "/servicios/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/rehabilitacion",
+      "destination": "/servicios/reforma-integral-pisos-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/consultoria",
+      "destination": "/servicios/proyecto-licencia-direccion-obra/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/informes",
+      "destination": "/servicios/informes-ite-certificados/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/edificacion-y-proyectos",
+      "destination": "/servicios/proyecto-licencia-direccion-obra/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/servicios-especificos",
+      "destination": "/servicios/",
+      "permanent": true
+    },
+    {
+      "source": "/services-item/urbanismo-participativo",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/colaboracion-veraniega-con-hoy-por-hoy-bilbao-en-cadena-ser",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/creacion-de-studio-101",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/colaboracion-con-la-revista-aldiri-arkitektura-eta-abar-no32",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/participacion-euskal-hiria-2016-espacios-en-transicion",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/colaboracion-cadena-ser-bilbao-hoy-por-hoy-bilbao-con-azul-tejerina",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/colaboracion-con-hoy-por-hoy-bilbao",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/mixed-use",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/proyectos",
+      "destination": "/proyectos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/oficinas",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-integral-de-vivienda-en-el-casco-viejod-e-bilbao",
+      "destination": "/proyectos/rehabilitacion-piso-estructura-madera-casco-viejo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-xi-bilbao",
+      "destination": "/proyectos/reforma-piso-estructura-madera-atxuri/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-av",
+      "destination": "/proyectos/reforma-piso-casco-viejo-tres-dormitorios/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-ef",
+      "destination": "/proyectos/reforma-piso-casco-viejo-carpinterias-madera/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-casa-xp",
+      "destination": "/proyectos/reforma-piso-casco-viejo-banos-y-despacho/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-integral-de-vivienda-o",
+      "destination": "/proyectos/reforma-integral-piso-40-m2-casco-viejo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/vivienda",
+      "destination": "/proyectos/reforma-bajo-cubierta-casco-viejo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-u-en-bilbao",
+      "destination": "/proyectos/reforma-piso-alquiler-casco-viejo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-h-bilbao",
+      "destination": "/proyectos/reforma-piso-alquiler-bilbao-la-vieja/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-rr",
+      "destination": "/proyectos/reforma-piso-dos-dormitorios-bilbao-la-vieja/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/vivienda-s",
+      "destination": "/proyectos/reforma-piso-refuerzo-estructura-bilbao-la-vieja/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/asesoramiento-en-reforma-de-vivienda-o-en-bilbao",
+      "destination": "/proyectos/asesoramiento-reforma-piso-bilbao-la-vieja/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-mj",
+      "destination": "/proyectos/reforma-piso-irala-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-je",
+      "destination": "/proyectos/reforma-salon-cocina-deusto/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-t",
+      "destination": "/proyectos/reforma-integral-piso-ensanche-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-ut",
+      "destination": "/proyectos/reforma-piso-tres-dormitorios-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-ai",
+      "destination": "/proyectos/reforma-piso-cocina-comedor-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-aj",
+      "destination": "/proyectos/reforma-integral-piso-libreria/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-en-bilbao",
+      "destination": "/proyectos/reforma-piso-molduras-originales-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-se",
+      "destination": "/proyectos/reforma-integral-piso-familiar/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-an",
+      "destination": "/proyectos/reforma-integral-piso-60-m2/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-integral-de-vivienda-en-bilbao-realizada-por-b-studio-arquitectura-y-diseno",
+      "destination": "/proyectos/reforma-piso-mirador-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-de-atico-en-bilbao-disenado-por-b-studio",
+      "destination": "/proyectos/rehabilitacion-atico-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-de-vivienda-bilbao",
+      "destination": "/proyectos/adecuacion-vivienda-familiar-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-de-vivienda-sr",
+      "destination": "/proyectos/reforma-cocina-salon-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-vi",
+      "destination": "/proyectos/reforma-interior-vivienda-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/asesoramiento-en-rehabilitacion-de-vivienda-mu",
+      "destination": "/proyectos/asesoramiento-reforma-integral-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-vivienda-unifamiliar-en-bilbao-casa-ude",
+      "destination": "/proyectos/reforma-unifamiliar-escalera-interior-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-im-en-getxo",
+      "destination": "/proyectos/reforma-casa-jardin-getxo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-ep",
+      "destination": "/proyectos/reforma-integral-piso-150-m2-getxo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-adosada-am",
+      "destination": "/proyectos/rehabilitacion-casa-adosada-erandio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-lk",
+      "destination": "/proyectos/reforma-piso-vacacional-lekeitio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-vivienda-ps",
+      "destination": "/proyectos/reforma-piso-frente-al-mar-castro-urdiales/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-planta-baja",
+      "destination": "/servicios/reforma-integral-pisos-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-casa-xorho",
+      "destination": "/servicios/reforma-integral-pisos-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-apartamento-en-baiona",
+      "destination": "/proyectos/reforma-vivienda-bifamiliar-baiona/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-apartamento-paris",
+      "destination": "/proyectos/reforma-apartamento-paris/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/clinica-dental-reforma-de-local",
+      "destination": "/proyectos/reforma-clinica-dental-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/clinica-murias-dental",
+      "destination": "/proyectos/clinica-dental-las-arenas-getxo/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/optica-jesus",
+      "destination": "/proyectos/reforma-optica-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/zutik-zentroa",
+      "destination": "/proyectos/centro-zutik-zabalburu-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/sala-polivalente-zutik-2",
+      "destination": "/proyectos/sala-polivalente-zutik-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/estudio-fotografia-vicente-paredes",
+      "destination": "/proyectos/estudio-fotografia-miribilla-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/taller-mecanico-abs",
+      "destination": "/proyectos/taller-mecanico-etxebarri/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/clinica-veterinaria",
+      "destination": "/servicios/reforma-locales-clinicas-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-integral-de-local-para-convertirlo-en-oficina",
+      "destination": "/proyectos/reforma-local-a-oficina-bilbao/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/oficinas-uria-y-menendez-torre-iberdrola-bilbao",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/planta-18-de-torre-iberdrola-oficina-accenture",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-oficina-zurich-torre-iberdrola",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/acondicionamiento-de-planta-16-torre-iberdrola-en-oficina",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/compartimentacion-planta-19-torre-iberdrola",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/oficinas-planta-14-torre-iberdrola-bilbao",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/oficinas-schneider-torre-iberdrola-bilbao",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-de-dpto-4-planta-14-de-torre-iberdrola-en-oficinas-para-accenture",
+      "destination": "/proyectos/oficinas-torre-iberdrola/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/rehabilitacion-edificio-en-ortuella",
+      "destination": "/proyectos/rehabilitacion-nzeb-edificio-ortuella/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/reforma-edificio-viviendas-ortuella",
+      "destination": "/proyectos/rehabilitacion-nzeb-edificio-ortuella/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/proyecto-cam",
+      "destination": "/proyectos/bloque-4-viviendas-castelseras-teruel/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/vivienda-es",
+      "destination": "/proyectos/bloque-4-viviendas-castelseras-teruel/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/vivienda-unifamiliar-en-carenage",
+      "destination": "/proyectos/vivienda-unifamiliar-trinidad-y-tobago/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/gure-sope",
+      "destination": "/proyectos/urbanismo-genero-sopela-gure-sope/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/mapa-de-la-ciudad-prohibida-de-irun",
+      "destination": "/proyectos/mapa-ciudad-prohibida-irun/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/analisis-de-oportunidades-para-la-consideracion-de-los-espacios-en-transicion-en-el-documento-base-de-la-revision-de-las-directrices-de-ordenacion-territorial-de-la-capv",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/esquema-metodologico-para-la-priorizacion-de-los-espacios-vacantes",
+      "destination": "/proyectos/espacios-vacantes-euskadi-ihobe/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/design-thinking-the-city",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/diseno-urbano-participativo",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/urbanismo-participativo-irati-burgues-asteasu",
+      "destination": "/servicios/urbanismo-participativo-genero/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/otros",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/arquitecturas-efimeras",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/basurto",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/bilbao-txokoak",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/bilbao-txokoak-bolueta",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/bilbohomes",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/campo-de-futbol-ategorri",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/concurso-de-oficinas-valencia",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/concurso-gure-zura-egurtik",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/concurso-propuesta-para-el-proceso-participativo-para-la-definicion-y-posterior-valoracion-de-programa-de-usos-gestion-y-gobernanza-del-conjunto-palacio-abaroa-en-lekeitio",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/haurreskola-zaldibar",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ideas-redondas",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/ideiak-martxan",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/viviendas-plaza-corazon-de-maria",
+      "destination": "/proyectos/concursos/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/plataforma-trois",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/exposiciones-arte-linea-tangente",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/exposiciones-arte-modelo-m",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/exposiciones-arte-paisaje-trifasico",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/croquis-exposicion-de-fotos",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/visitas-guiadas",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/charla-en-workshop-bia-charla-regeneracion-de-espacios-en-desuso-mediante-intervenciones-temporales",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/conferencia-bilbao-represente-t-elle-la-culture-basque-histoire-etevolution-de-la-ville-a-travers-la-culture-et-larchitecture-universidad-de-la-sorbona-paris",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/curso-participacion-en-arqutiectura-y-urbanismo-en-la-delegacion-en-bizkaia-del-colegio-oficial-de-arquitectos-vasco-navarro",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/jornada-arquitectas-profesion-comunicacion-en-la-delegacion-en-bizkaia-del-coavn",
+      "destination": "/estudio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/publicacion-arquitectas-profesion-comunicacion-b-studio",
+      "destination": "/estudio/",
+      "permanent": true
+    }
+  ]
+}

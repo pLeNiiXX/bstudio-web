@@ -1,0 +1,236 @@
+---
+// «De 40 m² a una planta de la Torre Iberdrola»: los proyectos ordenados por superficie, en un recorrido horizontal.
+// Cada foto crece según sus metros (escala de raíz cuadrada), como una línea de horizonte. Metros de sus fichas.
+import { Image } from 'astro:assets';
+import { porSlug, fotosDe, urlDe } from '../../data/proyectos';
+
+const slugs = [
+  'reforma-integral-piso-40-m2-casco-viejo',
+  'reforma-integral-piso-60-m2',
+  'reforma-piso-vacacional-lekeitio',
+  'reforma-integral-piso-150-m2-getxo',
+  'centro-zutik-zabalburu-bilbao',
+  'oficinas-zurich-torre-iberdrola',
+  'oficinas-accenture-torre-iberdrola',
+  'oficinas-uria-menendez-torre-iberdrola',
+  'oficinas-planta-16-torre-iberdrola',
+];
+const min = Math.sqrt(40);
+const max = Math.sqrt(1100);
+const items = slugs.map((s) => {
+  const p = porSlug(s)!;
+  const t = (Math.sqrt(p.m2!) - min) / (max - min);
+  return { p, img: fotosDe(p.clave)[0], alt: p.alts[0], h: 13 + 35 * t };
+});
+const ortuella = porSlug('rehabilitacion-nzeb-edificio-ortuella')!;
+const fmt = (n: number) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+---
+<section class="escala tema-noche" data-tema-banda="noche" aria-labelledby="escala-titulo" data-escala>
+  <div class="escala__pin" data-escala-pin>
+    <div class="contenedor escala__cab">
+      <h2 id="escala-titulo" class="t-2">De 40 m² a una planta entera de la Torre Iberdrola.</h2>
+      <p class="escala__m2 t-mono" aria-hidden="true"><span data-m2>40</span> m²</p>
+    </div>
+    <div class="escala__pista" data-escala-pista>
+      <ol class="escala__lista">
+        {items.map((it) => (
+          <li class="escala__item" style={`--h:${it.h.toFixed(1)}`} data-m2-item={it.p.m2}>
+            <a href={urlDe(it.p)} class="escala__enlace">
+              <span class="foto escala__foto">
+                <Image src={it.img} alt={it.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 70vw, 40vw" loading="lazy" />
+              </span>
+              <span class="escala__dato">
+                <span class="t-mono luz-texto">{fmt(it.p.m2!)} m²</span>
+                <span class="t-s">{it.p.nombre}</span>
+                {(it.p.barrio ?? it.p.lugar) && <span class="t-s atenuado">{it.p.barrio ?? it.p.lugar}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+        <li class="escala__item escala__item--fin" style="--h:48">
+          <a href={urlDe(ortuella)} class="escala__enlace">
+            <span class="foto escala__foto">
+              <Image src={fotosDe(ortuella.clave)[0]} alt={ortuella.alts[0]} widths={[640, 1000, 1600]} sizes="(max-width: 760px) 80vw, 50vw" loading="lazy" />
+            </span>
+            <span class="escala__dato">
+              <span class="t-mono luz-texto">Un edificio entero</span>
+              <span class="t-s">Rehabilitación energética en Ortuella</span>
+              <span class="t-s atenuado">Gestión del proyecto básico y dirección de obra</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .escala {
+    overflow: hidden;
+  }
+  .escala__pin {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-top: calc(var(--cab) + clamp(24px, 4vh, 48px));
+    padding-bottom: clamp(32px, 6vh, 64px);
+  }
+  .escala__cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .escala__cab h2 {
+    max-width: 13em;
+  }
+  .escala__m2,
+  .escala__dato .t-mono {
+    text-transform: none;
+  }
+  .escala__m2 {
+    font-size: clamp(1.4rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    color: var(--luz);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .escala__pista {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 32px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .escala__pista::-webkit-scrollbar {
+    display: none;
+  }
+  .escala__item {
+    scroll-snap-align: start;
+  }
+  .escala--pin .escala__pista {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  @media (min-width: 761px) and (max-aspect-ratio: 4/5) {
+    .escala__foto {
+      height: calc(var(--h) * 0.9vw);
+    }
+    .escala__pista {
+      align-items: center;
+    }
+  }
+  .escala__lista {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(16px, 2vw, 32px);
+    padding-inline: var(--gutter) 12vw;
+    width: max-content;
+  }
+  .escala__item {
+    flex: none;
+  }
+  .escala__enlace {
+    display: grid;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .escala__foto {
+    display: block;
+    height: calc(var(--h) * 1vh);
+    aspect-ratio: 4 / 3;
+  }
+  .escala__item--fin .escala__foto {
+    aspect-ratio: 16 / 9;
+  }
+  .escala__foto img {
+    transition: transform 1.2s var(--ease);
+  }
+  .escala__enlace:hover .escala__foto img {
+    transform: scale(1.04);
+  }
+  .escala__dato {
+    display: grid;
+    gap: 2px;
+  }
+  @media (max-width: 760px), (max-height: 560px) {
+    .escala__pin {
+      min-height: 0;
+      padding-bottom: var(--seccion);
+    }
+    .escala__m2 {
+      display: none;
+    }
+    .escala__pista {
+      flex: none;
+      scroll-padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .escala__item {
+      scroll-snap-align: start;
+    }
+    .escala__foto {
+      height: calc(18vh + var(--h) * 0.45vh);
+    }
+    .escala__lista {
+      padding-right: var(--gutter);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const s = document.querySelector<HTMLElement>('[data-escala]');
+  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pin = s.querySelector<HTMLElement>('[data-escala-pin]')!;
+    const lista = s.querySelector<HTMLElement>('.escala__lista')!;
+    const m2 = s.querySelector<HTMLElement>('[data-m2]')!;
+    const items = [...s.querySelectorAll<HTMLElement>('[data-m2-item]')];
+    const valores = items.map((i) => Number(i.dataset.m2Item));
+    const fmt = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 761px) and (min-height: 561px)', () => {
+      s.classList.add('escala--pin');
+      const distancia = () => Math.max(0, lista.scrollWidth - innerWidth);
+      const tween = gsap.to(lista, {
+        x: () => -distancia(),
+        ease: 'none',
+        scrollTrigger: { trigger: pin, start: 'top top', end: () => `+=${distancia()}`, pin: true, scrub: 1, invalidateOnRefresh: true },
+        onUpdate: () => {
+          // el contador marca la foto que cruza una línea de lectura al 30 % del ancho
+          const linea = innerWidth * 0.3;
+          let v = valores[0];
+          items.forEach((el, k) => {
+            if (el.getBoundingClientRect().left < linea) v = valores[k];
+          });
+          m2.textContent = fmt.format(v);
+        },
+      });
+      // con teclado: al enfocar una tarjeta, la página baja hasta la posición del recorrido que la deja a la vista
+      const enfocar = (e: FocusEvent) => {
+        const a = (e.target as HTMLElement).closest('.escala__item') as HTMLElement | null;
+        const st = tween.scrollTrigger;
+        if (!a || !st) return;
+        const d = distancia() || 1;
+        const y = st.start + Math.max(0, Math.min(1, (a.offsetLeft - innerWidth * 0.3) / d)) * (st.end - st.start);
+        const L = window.__bs?.lenis;
+        if (L) L.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      };
+      lista.addEventListener('focusin', enfocar);
+      return () => {
+        s.classList.remove('escala--pin');
+        lista.removeEventListener('focusin', enfocar);
+      };
+    });
+  }
+</script>

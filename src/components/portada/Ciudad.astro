@@ -1,0 +1,189 @@
+---
+// Más allá de la casa: urbanismo participativo, radio y docencia. Datos de sus fichas («Urbanismo», «Otros proyectos», blog).
+// La marquesina de clientes y colaboraciones es la única de la web.
+import Icono from '../Icono.astro';
+const trabajos = [
+  { anio: '2025', titulo: 'Espacios vacantes', para: 'Ihobe, con Matxalen Acasuso y Xortu', texto: 'Un esquema metodológico para gestionar de forma innovadora los espacios vacantes en Euskadi.' },
+  { anio: '2016', titulo: 'Espacios en transición', para: 'Gobierno Vasco, con Ttipi Studio', texto: 'Cómo incluir los usos temporales de espacios en desuso en la revisión de las Directrices de Ordenación del Territorio.' },
+  { anio: '2013', titulo: 'Gure Sope', para: 'Ayuntamiento de Sopela y Gobierno Vasco', texto: 'La perspectiva de género en el futuro plan general: encuestas, entrevistas, talleres con niñas y niños y almuerzos participativos.' },
+  { anio: '2012', titulo: 'Mapa de la ciudad prohibida', para: 'Ayuntamiento de Irun, con Murgibe', texto: 'Un proceso participativo para señalar dónde se sienten en peligro las vecinas, con un informe de soluciones.' },
+];
+const voz = [
+  '«Hiri Bizia», una sección mensual en Hoy por Hoy Bilbao (Cadena SER) sobre cómo las casas y la ciudad condicionan nuestra forma de vivir.',
+  'Conferencia en la Universidad de la Sorbona, en París (2016), sobre Bilbao y su arquitectura.',
+  'Secretaria de la Junta de la Delegación en Bizkaia del Colegio de Arquitectos Vasco-Navarro de 2013 a 2019.',
+  'Organizó con Matxalen Acasuso la jornada «Arquitectas, profesión, comunicación» (2022), publicada en 2025.',
+];
+const nombres = ['Torre Iberdrola', 'Uría Menéndez', 'Accenture', 'Zurich', 'Gobierno Vasco', 'Ihobe', 'Ayuntamiento de Bilbao', 'Ayuntamiento de Sopela', 'Clínica Murias Dental', 'Óptica Jesús', 'Zutik Zentroa', 'Universidad de Deusto', 'COAVN', 'Cadena SER'];
+---
+<section class="ciudad tema-noche seccion" data-tema-banda="noche" aria-labelledby="ciudad-titulo">
+  <div class="contenedor">
+    <h2 id="ciudad-titulo" class="t-1 ciudad__titulo titular-animado">
+      <span class="linea-mascara"><span>Diseñamos lo íntimo,</span></span>
+      <span class="linea-mascara"><span>pensamos lo urbano.</span></span>
+    </h2>
+    <p class="t-4 ciudad__sub" data-aparece>Además de casas y locales, Irati trabaja con otras profesionales en urbanismo participativo: procesos para que la gente opine y decida sobre el lugar donde vive.</p>
+
+    <ol class="ciudad__lista">
+      {trabajos.map((t, i) => (
+        <li class="ciudad__fila" data-aparece style={`--i:${i}`}>
+          <span class="t-mono luz-texto">{t.anio}</span>
+          <h3 class="t-3">{t.titulo}</h3>
+          <p class="t-s atenuado">{t.para}</p>
+          <p class="t-s ciudad__texto">{t.texto}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="ciudad__voz">
+      <ul class="t-s">
+        {voz.map((v, i) => <li data-aparece style={`--i:${i}`}>{v}</li>)}
+      </ul>
+      <a class="boton boton--linea" href="/servicios/urbanismo-participativo-genero/" data-aparece>Urbanismo participativo<Icono nombre="arrow-right" /></a>
+    </div>
+  </div>
+  <div class="marquesina" role="region" aria-label="Clientes y colaboraciones de b-studio" data-marquesina>
+    <button type="button" class="marquesina__pausa" aria-pressed="false" data-pausa-marquesina>Pausar</button>
+    <div class="marquesina__pista">
+      {[0, 1].map((k) => (
+        <ul class="marquesina__grupo" aria-hidden={k === 1 ? 'true' : undefined}>
+          {nombres.map((n) => <li>{n}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ciudad {
+    overflow: hidden;
+  }
+  .ciudad__titulo {
+    max-width: 12em;
+  }
+  .ciudad__sub {
+    max-width: 44ch;
+    margin-top: 24px;
+    color: rgba(251, 251, 250, 0.82);
+  }
+  .ciudad__lista {
+    margin-top: clamp(48px, 7vw, 104px);
+    border-top: 1px solid var(--linea);
+  }
+  .ciudad__fila {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 8px 28px;
+    align-items: baseline;
+    padding-block: clamp(20px, 2.4vw, 32px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .ciudad__texto {
+    color: rgba(251, 251, 250, 0.82);
+  }
+  .ciudad__voz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: end;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .ciudad__voz ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 40px;
+    max-width: 62rem;
+    color: var(--texto-2);
+  }
+  .marquesina {
+    margin-top: clamp(64px, 9vw, 128px);
+    overflow: hidden;
+    border-block: 1px solid var(--linea);
+    padding-block: 22px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquesina__pista {
+    display: flex;
+    width: max-content;
+    animation: marquesina 60s linear infinite;
+  }
+  .marquesina {
+    position: relative;
+  }
+  .marquesina:hover .marquesina__pista,
+  .marquesina:focus-within .marquesina__pista,
+  .marquesina.parada .marquesina__pista {
+    animation-play-state: paused;
+  }
+  .marquesina__pausa {
+    position: absolute;
+    right: var(--gutter);
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: var(--fs-xs);
+    font-weight: 550;
+    color: var(--blanco);
+    background: var(--noche-2);
+    border: 1px solid var(--linea);
+  }
+  .marquesina__grupo {
+    display: flex;
+    flex: none;
+  }
+  .marquesina__grupo li {
+    padding-inline: clamp(20px, 3vw, 44px);
+    font-size: var(--fs-3);
+    font-weight: 500;
+    font-stretch: 84%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: rgba(251, 251, 250, 0.72);
+  }
+  @keyframes marquesina {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (max-width: 900px) {
+    .ciudad__fila {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .ciudad__fila > :nth-child(n + 3) {
+      grid-column: 2;
+    }
+    .ciudad__voz,
+    .ciudad__voz ul {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquesina__pista {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+    }
+    .marquesina__grupo {
+      flex-wrap: wrap;
+    }
+    .marquesina__grupo[aria-hidden] {
+      display: none;
+    }
+    .marquesina__pausa {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquesina]').forEach((m) => {
+    const b = m.querySelector<HTMLButtonElement>('[data-pausa-marquesina]')!;
+    b.addEventListener('click', () => {
+      const parada = m.classList.toggle('parada');
+      b.setAttribute('aria-pressed', String(parada));
+      b.textContent = parada ? 'Seguir' : 'Pausar';
+    });
+  });
+</script>

@@ -1,0 +1,271 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { NAV, CTA, SITE } from '../data/site';
+interface Props { tema?: 'noche' | 'dia' }
+const { tema = 'dia' } = Astro.props;
+const actual = Astro.url.pathname;
+const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+<header class="cab" data-cab data-tema={tema}>
+  <div class="cab__barra">
+    <a class="cab__logo" href="/" aria-label="b-studio, ir al inicio">
+      <Logo titulo={false} />
+    </a>
+    <nav class="cab__nav" aria-label="Principal">
+      <ul>
+        {NAV.filter((n) => n.href !== '/contacto/').map((n) => (
+          <li><a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="boton boton--luz cab__cta" href={CTA.href}>{CTA.texto}<Icono nombre="arrow-right" /></a>
+    <a class="cab__menu" href="#pie" aria-controls="menu" data-abrir-menu>
+      <span class="cab__menu-texto">Menú</span>
+      <span class="cab__menu-icono" aria-hidden="true"><i></i><i></i></span>
+    </a>
+  </div>
+</header>
+
+<div class="menu tema-noche" id="menu" role="dialog" aria-modal="true" aria-label="Menú" data-menu hidden>
+  <div class="menu__dentro contenedor">
+    <div class="menu__arriba">
+      <a class="cab__logo" href="/" aria-label="b-studio, ir al inicio"><Logo titulo={false} /></a>
+      <button class="cab__menu" type="button" data-cerrar-menu aria-label="Cerrar el menú">
+        <span class="cab__menu-texto">Cerrar</span>
+        <span class="cab__menu-icono es-x" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <nav aria-label="Menú principal">
+      <ul class="menu__lista">
+        <li style="--i:0"><a href="/" class="t-1">Inicio</a></li>
+        {NAV.map((n, i) => (
+          <li style={`--i:${i + 1}`}><a href={n.href} class="t-1" aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu__pie">
+      <a class="boton boton--luz" href={CTA.href}>{CTA.texto}<Icono nombre="arrow-right" /></a>
+      <div class="menu__datos t-s">
+        <a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span class="atenuado">{SITE.direccion.calle}, {SITE.direccion.ciudad}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cab {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-cab);
+    color: var(--tinta);
+    transition:
+      transform 0.6s var(--ease),
+      color 0.4s var(--ease);
+  }
+  .cab[data-tema='noche'] {
+    color: var(--blanco);
+  }
+  @media (prefers-color-scheme: dark) {
+    .cab[data-tema='dia'] {
+      color: #f1f1ee;
+    }
+  }
+  .cab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(243, 243, 240, 0.82);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(18, 19, 20, 0.08);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+  .cab[data-tema='noche']::before {
+    background: rgba(15, 16, 17, 0.72);
+    border-bottom-color: rgba(251, 251, 250, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .cab[data-tema='dia']::before {
+      background: rgba(27, 28, 30, 0.82);
+      border-bottom-color: rgba(241, 241, 238, 0.08);
+    }
+  }
+  .cab.con-fondo::before {
+    opacity: 1;
+  }
+  .cab.oculta {
+    transform: translateY(-100%);
+  }
+  .cab__barra {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: var(--cab);
+    max-width: var(--ancho);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .cab__logo {
+    display: block;
+    width: 112px;
+    flex: none;
+    margin-right: auto;
+  }
+  .cab__logo :global(svg) {
+    width: 100%;
+  }
+  .cab__nav ul {
+    display: flex;
+    gap: clamp(18px, 2.2vw, 34px);
+  }
+  .cab__nav a {
+    position: relative;
+    font-size: var(--fs-s);
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 8px;
+  }
+  .cab__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 0.45s var(--ease);
+  }
+  .cab__nav a:hover::after,
+  .cab__nav a[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+  .cab__cta {
+    min-height: 44px;
+    padding-inline: 18px;
+  }
+  .cab__menu {
+    display: none;
+    text-decoration: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 4px 0 12px;
+    font-size: var(--fs-s);
+    font-weight: 550;
+  }
+  .cab__menu-icono {
+    position: relative;
+    width: 22px;
+    height: 12px;
+  }
+  .cab__menu-icono i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .cab__menu-icono i:first-child {
+    top: 0;
+  }
+  .cab__menu-icono i:last-child {
+    bottom: 0;
+  }
+  .cab__menu-icono.es-x i:first-child {
+    transform: translateY(5.25px) rotate(45deg);
+  }
+  .cab__menu-icono.es-x i:last-child {
+    transform: translateY(-5.25px) rotate(-45deg);
+  }
+
+  @media (max-width: 1080px) {
+    .cab__nav,
+    .cab__cta {
+      display: none;
+    }
+    .cab__menu {
+      display: inline-flex;
+    }
+  }
+
+  /* menú a pantalla completa */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu);
+    overflow-y: auto;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.7s var(--ease);
+  }
+  .menu.abierto {
+    clip-path: inset(0 0 0 0);
+  }
+  .menu__dentro {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-bottom: 32px;
+  }
+  .menu__arriba {
+    display: flex;
+    align-items: center;
+    height: var(--cab);
+  }
+  .menu__arriba .cab__menu {
+    display: inline-flex;
+  }
+  .menu__lista {
+    display: grid;
+    gap: 2px;
+    margin-block: clamp(28px, 7vh, 72px);
+  }
+  .menu__lista li {
+    overflow: hidden;
+  }
+  .menu__lista a {
+    display: inline-block;
+    text-decoration: none;
+    transform: translateY(105%);
+    transition:
+      transform 0.9s var(--ease),
+      color 0.3s;
+    transition-delay: calc(var(--i) * 55ms + 120ms);
+  }
+  .menu.abierto .menu__lista a {
+    transform: none;
+  }
+  .menu__lista a:hover,
+  .menu__lista a[aria-current='page'] {
+    color: var(--luz);
+  }
+  .menu__pie {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .menu__datos {
+    display: grid;
+    gap: 4px;
+    text-align: right;
+  }
+  .menu__datos a {
+    text-decoration: none;
+  }
+  @media (max-width: 560px) {
+    .menu__datos {
+      text-align: left;
+    }
+  }
+</style>

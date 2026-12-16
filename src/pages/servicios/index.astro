@@ -1,0 +1,185 @@
+---
+// Índice de servicios: lista tipográfica grande; en escritorio, al pasar por cada servicio aparece su foto junto al cursor.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import { SERVICIOS } from '../../data/servicios';
+import { fotosDe, deServicio } from '../../data/proyectos';
+import { abs } from '../../lib/seo';
+
+const path = '/servicios/';
+const title = 'Servicios de arquitectura en Bilbao y Bizkaia | b-studio';
+const description = 'Proyecto, licencia y dirección de obra para reformar pisos, locales y oficinas, rehabilitar edificios, informes técnicos e ITE y urbanismo participativo.';
+const items = SERVICIOS.map((s) => ({ s, img: fotosDe(s.foto[0])[s.foto[1]], n: deServicio(s.slug).length }));
+const lista = {
+  '@type': 'ItemList',
+  '@id': abs(path) + '#servicios',
+  itemListElement: SERVICIOS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/servicios/${s.slug}/`), name: s.nombre })),
+};
+---
+<Base title={title} description={description} path={path} pageType="CollectionPage" crumbs={[{ name: 'Servicios', path }]} schema={[lista]}>
+  <section class="tema-dia serv-indice" data-tema-banda="dia" data-serv-indice>
+    <div class="contenedor">
+      <Migas crumbs={[{ name: 'Servicios', path }]} />
+      <h1 class="t-0 titular-animado serv-indice__titulo"><span class="linea-mascara"><span>Servicios de arquitectura</span></span> <span class="linea-mascara"><span>en Bilbao.</span></span></h1>
+      <p class="t-4 serv-indice__sub" data-aparece>Del piso de 40 m² en el Casco Viejo a un edificio entero. Con proyecto, licencia y dirección de obra, o solo la parte que necesites.</p>
+      <ol class="serv-lista">
+        {items.map(({ s, img, n }, i) => (
+          <li class="serv-fila" data-aparece style={`--i:${i % 4}`} data-fila={i}>
+            <a href={`/servicios/${s.slug}/`}>
+              <span class="serv-fila__foto foto"><Image src={img} alt="" widths={[320, 560]} sizes="(max-width: 860px) 30vw, 360px" loading="lazy" /></span>
+              <span class="serv-fila__nombre">{s.nombre}</span>
+              <span class="serv-fila__intro t-s">{s.intro}</span>
+              <span class="serv-fila__casos t-mono">{n > 0 ? `${n} ${n === 1 ? 'caso' : 'casos'}` : ''}</span>
+              <Icono nombre="arrow-up-right" class="serv-fila__flecha" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="serv-flotante" aria-hidden="true" data-flotante>
+      {items.map(({ img }, i) => (
+        <span class="serv-flotante__img" data-img={i}><Image src={img} alt="" widths={[480, 720]} sizes="360px" loading="lazy" /></span>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .serv-indice {
+    padding-top: calc(var(--cab) + clamp(40px, 7vw, 96px));
+    padding-bottom: var(--seccion);
+    position: relative;
+  }
+  .serv-indice__titulo {
+    margin-top: 20px;
+  }
+  .serv-indice__sub {
+    max-width: 44ch;
+    margin-top: 20px;
+    color: var(--texto-2);
+  }
+  .serv-lista {
+    margin-top: clamp(48px, 7vw, 96px);
+    border-top: 1px solid var(--linea);
+  }
+  .serv-fila a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 90px 24px;
+    gap: 24px;
+    align-items: center;
+    padding-block: clamp(20px, 2.6vw, 34px);
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+    transition: padding 0.5s var(--ease);
+  }
+  .serv-fila__foto {
+    display: none;
+  }
+  .serv-fila__nombre {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    font-stretch: 86%;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .serv-fila__intro {
+    color: var(--texto-2);
+    max-width: 44ch;
+  }
+  .serv-fila__casos {
+    color: var(--texto-2);
+    text-align: right;
+  }
+  .serv-fila :global(.serv-fila__flecha) {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.45s var(--ease);
+  }
+  .serv-fila a:hover {
+    padding-left: 14px;
+  }
+  .serv-fila a:hover :global(.serv-fila__flecha) {
+    transform: translate(3px, -3px);
+  }
+  .serv-flotante {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 300px;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    overflow: hidden;
+  }
+  .serv-flotante.visible {
+    opacity: 1;
+  }
+  .serv-flotante__img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .serv-flotante__img.activa {
+    opacity: 1;
+  }
+  .serv-flotante__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 860px), (hover: none) {
+    .serv-flotante {
+      display: none;
+    }
+    .serv-fila a {
+      grid-template-columns: 96px minmax(0, 1fr) 20px;
+      gap: 6px 16px;
+    }
+    .serv-fila__foto {
+      display: block;
+      grid-row: span 2;
+      aspect-ratio: 1;
+    }
+    .serv-fila__intro {
+      grid-column: 2;
+    }
+    .serv-fila__casos {
+      display: none;
+    }
+    .serv-fila :global(.serv-fila__flecha) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  const s = document.querySelector<HTMLElement>('[data-serv-indice]');
+  const flot = document.querySelector<HTMLElement>('[data-flotante]');
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (s && flot && matchMedia('(hover: hover) and (min-width: 861px)').matches && !reducido) {
+    gsap.set(flot, { xPercent: -50, yPercent: -50 });
+    const x = gsap.quickTo(flot, 'x', { duration: 0.5, ease: 'power3' });
+    const y = gsap.quickTo(flot, 'y', { duration: 0.5, ease: 'power3' });
+    const imgs = [...flot.querySelectorAll<HTMLElement>('[data-img]')];
+    s.querySelectorAll<HTMLElement>('[data-fila]').forEach((f) => {
+      const i = Number(f.dataset.fila);
+      f.addEventListener('pointerenter', () => {
+        imgs.forEach((im, k) => im.classList.toggle('activa', k === i));
+        imgs[i].querySelector('img')?.setAttribute('loading', 'eager');
+        flot.classList.add('visible');
+      });
+      f.addEventListener('pointerleave', () => flot.classList.remove('visible'));
+      f.addEventListener('pointermove', (e) => {
+        x(e.clientX + 170);
+        y(e.clientY);
+      });
+    });
+  }
+</script>

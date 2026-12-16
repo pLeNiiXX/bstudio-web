@@ -1,0 +1,90 @@
+---
+// La idea del estudio en un párrafo que se enciende palabra a palabra al bajar.
+// Todo lo que dice sale de sus fichas: el estudio previo de necesidades y de la «forma de habitar» aparece en casi todos los proyectos.
+import { Image } from 'astro:assets';
+import plano from '../../assets/fotos/plano-planta-baja.jpg';
+const texto =
+  'Antes de mover un tabique, nos sentamos contigo. Quién madruga, dónde se lee, cuántos libros hay que guardar, si la cocina se cierra o se abre, cuánta luz entra y cuánto quieres gastar. El plano llega después.';
+const palabras = texto.split(' ');
+---
+<section class="manifiesto tema-dia seccion" data-tema-banda="dia" aria-label="Cómo empieza un proyecto">
+  <div class="contenedor manifiesto__rejilla">
+    <p class="manifiesto__texto t-2" data-encender>
+      {palabras.map((p) => <span class="m-palabra">{p} </span>)}
+    </p>
+    <figure class="manifiesto__foto" data-aparece>
+      <div class="foto">
+        <Image src={plano} alt="Plano de b-studio para la reforma de la planta baja de una vivienda unifamiliar en Álava, con cocina, baño y un txoko abierto" widths={[360, 640, 1024]} sizes="(max-width: 860px) 70vw, 26vw" />
+      </div>
+      <figcaption class="pie-foto">Reforma de una planta baja en Álava: el baño y la cocina cambian de sitio y aparece un txoko.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .manifiesto__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 380px);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: end;
+  }
+  .manifiesto__texto {
+    font-weight: 500;
+    max-width: 21em;
+  }
+  .js .manifiesto__texto .m-palabra {
+    opacity: 0.16;
+    transition: opacity 0.25s linear;
+  }
+  .js .manifiesto__texto .m-palabra.on {
+    opacity: 1;
+  }
+  .manifiesto__foto .foto {
+    aspect-ratio: 1024 / 727;
+    background: var(--blanco);
+    padding: 6%;
+  }
+  .manifiesto__foto img {
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) {
+    .manifiesto__foto img {
+      mix-blend-mode: normal;
+    }
+  }
+  @media (max-width: 860px) {
+    .manifiesto__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .manifiesto__foto {
+      width: min(80vw, 380px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .manifiesto__texto .m-palabra {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { gsap } from 'gsap';
+  gsap.registerPlugin(ScrollTrigger);
+  const p = document.querySelector<HTMLElement>('[data-encender]');
+  if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ws = [...p.querySelectorAll<HTMLElement>('.m-palabra')];
+    ScrollTrigger.create({
+      trigger: p,
+      start: 'top 78%',
+      end: 'bottom 45%',
+      scrub: true,
+      onUpdate: (st) => {
+        const n = Math.round(st.progress * ws.length);
+        ws.forEach((w, i) => w.classList.toggle('on', i < n));
+      },
+    });
+  } else if (p) {
+    p.querySelectorAll('.m-palabra').forEach((w) => w.classList.add('on'));
+  }
+</script>

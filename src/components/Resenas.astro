@@ -1,0 +1,173 @@
+---
+// Reseñas de Google: la nota, el total y una fila de fragmentos literales que se desliza (con botones y con el dedo).
+import Icono from './Icono.astro';
+import { GOOGLE, RESENAS, type Resena } from '../data/resenas';
+interface Props {
+  titulo?: string;
+  lista?: Resena[];
+  tema?: 'dia' | 'dia-2' | 'blanco';
+}
+const { titulo = 'Lo que más repiten sus clientes: que escucha.', lista = RESENAS, tema = 'dia-2' } = Astro.props;
+const id = 'resenas-titulo';
+---
+<section class={`resenas tema-${tema} seccion`} data-tema-banda="dia" aria-labelledby={id} data-resenas>
+  <div class="contenedor resenas__cab">
+    <div class="resenas__nota" data-aparece>
+      <p class="resenas__num">{GOOGLE.nota}</p>
+      <p class="t-s">
+        <span class="resenas__estrellas" aria-hidden="true">{Array.from({ length: 5 }).map(() => <Icono nombre="star" peso="fill" />)}</span>
+        <span>{GOOGLE.total} reseñas en Google</span>
+      </p>
+    </div>
+    <h2 id={id} class="t-2 resenas__titulo" data-aparece style="--i:1">{titulo}</h2>
+  </div>
+  <div class="resenas__pista" data-pista tabindex="0" role="region" aria-label="Fragmentos de reseñas de clientes">
+    <ul class="resenas__lista">
+      {lista.map((r) => (
+        <li class="resena">
+          <blockquote>
+            <p class="resena__texto">«{r.texto}»</p>
+          </blockquote>
+          <p class="resena__autor t-s"><strong>{r.autor}</strong><span class="atenuado">{r.encargo}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="contenedor resenas__pie">
+    <div class="resenas__flechas">
+      <button type="button" class="resenas__flecha" data-prev aria-label="Reseñas anteriores"><Icono nombre="arrow-left" /></button>
+      <button type="button" class="resenas__flecha" data-next aria-label="Más reseñas"><Icono nombre="arrow-right" /></button>
+    </div>
+    <a class="enlace t-s" href={GOOGLE.url} rel="noopener" target="_blank">Leer todas en Google<span class="sr-only"> (se abre en otra pestaña)</span><Icono nombre="arrow-up-right" /></a>
+  </div>
+</section>
+
+<style>
+  .resenas__cab {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px clamp(32px, 6vw, 112px);
+    align-items: end;
+  }
+  .resenas__num {
+    font-size: clamp(5rem, 13vw, 11rem);
+    font-weight: 500;
+    font-stretch: 80%;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+  }
+  .resenas__nota .t-s {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .resenas__estrellas {
+    display: flex;
+    gap: 2px;
+    color: var(--texto);
+  }
+  .resenas__estrellas :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .resenas__titulo {
+    max-width: 14em;
+  }
+  .resenas__pista {
+    margin-top: clamp(40px, 6vw, 80px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .resenas__pista::-webkit-scrollbar {
+    display: none;
+  }
+  .resenas__pista:focus-visible {
+    outline-offset: -2px;
+  }
+  .resenas__lista {
+    display: flex;
+    gap: clamp(16px, 2vw, 28px);
+    padding-inline: max(var(--gutter), calc((100vw - var(--ancho)) / 2 + var(--gutter)));
+    width: max-content;
+  }
+  .resena {
+    scroll-snap-align: start;
+    scroll-margin-left: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    width: clamp(260px, 30vw, 420px);
+    min-height: 280px;
+    padding: clamp(22px, 2.4vw, 32px);
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+  }
+  .tema-dia-2 .resena {
+    background: var(--dia);
+  }
+  @media (prefers-color-scheme: dark) {
+    .tema-dia-2 .resena {
+      background: #26272a;
+    }
+  }
+  .resena__texto {
+    font-size: var(--fs-4);
+    font-weight: 450;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+  }
+  .resena__autor {
+    display: grid;
+    gap: 2px;
+  }
+  .resena__autor strong {
+    font-weight: 600;
+  }
+  .resenas__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .resenas__flechas {
+    display: flex;
+    gap: 8px;
+  }
+  .resenas__flecha {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--linea);
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .resenas__flecha:hover {
+    background: var(--texto);
+    color: var(--fondo);
+  }
+  .resenas__flecha :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 760px) {
+    .resenas__cab {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-resenas]').forEach((s) => {
+    const pista = s.querySelector<HTMLElement>('[data-pista]')!;
+    const paso = () => (pista.querySelector('.resena') as HTMLElement).offsetWidth + 24;
+    const ir = (d: number) => pista.scrollBy({ left: d * paso(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    s.querySelector('[data-prev]')?.addEventListener('click', () => ir(-1));
+    s.querySelector('[data-next]')?.addEventListener('click', () => ir(1));
+  });
+</script>

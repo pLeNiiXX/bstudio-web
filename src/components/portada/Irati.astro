@@ -1,0 +1,88 @@
+---
+// Quién está detrás: Irati Burgués. Las reseñas recomiendan a ella por su nombre (investigacion/resenas-citadas.md).
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import irati from '../../assets/fotos/irati-estudio.jpg';
+const datos = [
+  { n: '2006', t: 'Arquitecta por la Escuela de Arquitectura de San Sebastián, con estancias en Florencia y Granada.' },
+  { n: '2010', t: 'Abre b-studio en Bilbao, después de trabajar en estudios de grandes proyectos.' },
+  { n: '2013', t: 'Secretaria de la Junta de la Delegación en Bizkaia del Colegio de Arquitectos, hasta 2019.' },
+  { n: '2019', t: 'Cofunda Studio 101, con sede en Hossegor y París.' },
+];
+---
+<section class="irati tema-dia seccion" data-tema-banda="dia" aria-labelledby="irati-titulo">
+  <div class="contenedor irati__rejilla">
+    <figure class="irati__foto" data-mascara>
+      <div class="foto">
+        <Image src={irati} alt="Irati Burgués Asteasu, arquitecta y fundadora de b-studio, sonriendo en su mesa de trabajo" widths={[400, 640, 800]} sizes="(max-width: 860px) 100vw, 40vw" loading="lazy" />
+      </div>
+    </figure>
+    <div class="irati__texto">
+      <h2 id="irati-titulo" class="t-1 titular-animado">
+        <span class="linea-mascara"><span>Hablas con</span></span>
+        <span class="linea-mascara"><span>la arquitecta.</span></span>
+      </h2>
+      <p class="t-4" data-aparece>En 29 de las 35 reseñas con texto aparece su nombre: Irati. Es ella quien te escucha, dibuja la casa y la sigue en obra. Cuando el proyecto lo pide, trabaja en red con otras arquitectas, ingenieras y una constructora de confianza.</p>
+      <ol class="irati__datos">
+        {datos.map((d, i) => (
+          <li data-aparece style={`--i:${i}`}>
+            <span class="t-mono">{d.n}</span>
+            <span class="t-s">{d.t}</span>
+          </li>
+        ))}
+      </ol>
+      <a class="enlace" href="/estudio/" data-aparece>Conoce el estudio<Icono nombre="arrow-right" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .irati__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+  }
+  .irati__foto .foto {
+    aspect-ratio: 5 / 4;
+  }
+  .irati__foto img {
+    filter: grayscale(1);
+  }
+  .irati__texto {
+    display: grid;
+    gap: 24px;
+  }
+  .irati__texto .t-4 {
+    max-width: 38ch;
+    color: var(--texto-2);
+  }
+  .irati__datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin-block: 8px;
+  }
+  .irati__datos li {
+    display: grid;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--linea);
+  }
+  .irati__datos .t-s {
+    color: var(--texto-2);
+  }
+  .irati__texto .enlace {
+    width: fit-content;
+  }
+  @media (max-width: 860px) {
+    .irati__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .irati__datos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

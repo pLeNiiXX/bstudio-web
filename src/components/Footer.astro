@@ -1,0 +1,148 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import Cierre from './Cierre.astro';
+import { SITE, NAV } from '../data/site';
+import { SERVICIOS } from '../data/servicios';
+interface Props { sinCierre?: boolean }
+const { sinCierre = false } = Astro.props;
+const anio = new Date().getFullYear();
+---
+{!sinCierre && <Cierre />}
+<footer id="pie" class="pie tema-noche" data-tema-banda="noche">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      <div class="pie__col pie__col--datos">
+        <p class="t-4">Estudio de arquitectura en Bilbao. Reformas, rehabilitación y proyectos desde {SITE.desde}.</p>
+        <address class="pie__nap">
+          <span>{SITE.nombre} · {SITE.arquitecta}</span>
+          <span>{SITE.direccion.edificio}, {SITE.direccion.calle}</span>
+          <span>{SITE.direccion.cp} {SITE.direccion.ciudad} ({SITE.direccion.provincia})</span>
+          <a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </address>
+      </div>
+      <nav class="pie__col" aria-label="Servicios">
+        <p class="t-mono atenuado">Servicios</p>
+        <ul>
+          {SERVICIOS.map((s) => <li><a href={`/servicios/${s.slug}/`}>{s.corto}</a></li>)}
+        </ul>
+      </nav>
+      <nav class="pie__col" aria-label="Estudio">
+        <p class="t-mono atenuado">Estudio</p>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href}>{n.texto}</a></li>)}
+          <li><a href="/servicios/proyecto-licencia-direccion-obra/">Cómo trabajamos</a></li>
+        </ul>
+      </nav>
+      <div class="pie__col">
+        <p class="t-mono atenuado">Síguenos</p>
+        <ul>
+          <li><a href={SITE.instagram} rel="noopener" target="_blank">Instagram<span class="sr-only"> (se abre en otra pestaña)</span><Icono nombre="arrow-up-right" /></a></li>
+          <li><a href={SITE.facebook} rel="noopener" target="_blank">Facebook<span class="sr-only"> (se abre en otra pestaña)</span><Icono nombre="arrow-up-right" /></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__marca" aria-hidden="true">
+      <Logo titulo={false} />
+    </div>
+    <div class="pie__legal t-s atenuado">
+      <span>© {anio} {SITE.nombre}</span>
+      <ul>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/privacidad/">Privacidad</a></li>
+        <li><a href="/politica-de-cookies/">Cookies</a></li>
+      </ul>
+      <span>{SITE.lema}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-top: clamp(64px, 8vw, 112px);
+    padding-bottom: 28px;
+    overflow: hidden;
+  }
+  .pie__rejilla {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px clamp(24px, 3vw, 48px);
+  }
+  .pie__col--datos .t-4 {
+    max-width: 30ch;
+  }
+  .pie__nap {
+    display: grid;
+    gap: 2px;
+    margin-top: 22px;
+    font-style: normal;
+    font-size: var(--fs-s);
+    color: var(--texto-2);
+  }
+  .pie__nap a {
+    color: var(--texto);
+    text-decoration: none;
+    width: fit-content;
+  }
+  .pie__nap a:hover,
+  .pie__col li a:hover {
+    color: var(--luz);
+  }
+  .pie__col ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: var(--fs-s);
+  }
+  .pie__col li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .pie__col li a :global(svg) {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+  }
+  .pie__marca {
+    margin-top: clamp(56px, 8vw, 120px);
+    color: var(--blanco);
+  }
+  .pie__marca :global(svg) {
+    width: 100%;
+  }
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 28px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linea);
+  }
+  .pie__legal ul {
+    display: flex;
+    gap: 20px;
+  }
+  .pie__legal a {
+    text-decoration: none;
+  }
+  .pie__legal a:hover {
+    color: var(--texto);
+  }
+  @media (max-width: 900px) {
+    .pie__rejilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pie__col--datos {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 480px) {
+    .pie__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

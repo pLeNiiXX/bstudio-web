@@ -1,0 +1,214 @@
+---
+// «De una E a una A»: la rehabilitación energética del edificio de Alokabide en Ortuella, con las cifras de su ficha.
+// La escala energética es monocroma: la flecha de luz baja de la E a la A al entrar en pantalla.
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { porSlug, fotosDe, urlDe } from '../../data/proyectos';
+const p = porSlug('rehabilitacion-nzeb-edificio-ortuella')!;
+const [aerea] = fotosDe(p.clave);
+const letras = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+const fmt = (n: number) => new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+const datos = [
+  { de: 23018, a: 1180, unidad: 'kg de CO₂ al año', texto: 'Emisiones del edificio, antes y después.' },
+  { de: 0, a: 17300, unidad: 'kWh al año', texto: 'Producidos por la fotovoltaica en autoconsumo colectivo.' },
+];
+---
+<section class="ortuella tema-dia-2 seccion" data-tema-banda="dia" aria-labelledby="ortuella-titulo" data-ortuella>
+  <div class="contenedor">
+    <div class="ortuella__foto foto" data-mascara>
+      <Image src={aerea} alt={p.alts[0]} widths={[800, 1200, 1600]} sizes="100vw" loading="lazy" />
+    </div>
+    <div class="ortuella__rejilla">
+      <div class="ortuella__texto">
+        <h2 id="ortuella-titulo" class="t-0 titular-animado"><span class="linea-mascara"><span>De una E</span></span> <span class="linea-mascara"><span>a una A.</span></span></h2>
+        <p class="t-4" data-aparece>Un antiguo cuartel de 1902 en Ortuella, hoy ocho viviendas (siete de alquiler público), convertido en un edificio de consumo casi nulo y accesible de arriba abajo. Irati gestionó el proyecto básico y dirigió la obra.</p>
+        <p class="ortuella__premio t-s" data-aparece>Finalista de los Advanced Rehabitech Awards 2024</p>
+        <ul class="ortuella__lista t-s" data-aparece style="--i:1">
+          <li>Aislamiento por el exterior de corcho natural.</li>
+          <li>Escalera, ascensor y patios nuevos.</li>
+          <li>Ventilación con recuperación de calor en cada vivienda.</li>
+        </ul>
+        <a class="enlace" href={urlDe(p)} data-aparece style="--i:2">Ver el proyecto completo<Icono nombre="arrow-right" /></a>
+      </div>
+      <div class="ortuella__datos">
+        <div class="escala-e" role="img" aria-label="Calificación energética: de E antes de la obra a A después" data-escala-e>
+          {letras.map((l, i) => (
+            <div class:list={['escala-e__fila', { activa: i === 0 }]} style={`--w:${44 + i * 8}%`} data-letra={l}>
+              <span class="escala-e__barra"><span class="t-mono">{l}</span></span>
+            </div>
+          ))}
+          <span class="escala-e__flecha t-mono" data-flecha aria-hidden="true"><span data-flecha-letra>A</span></span>
+        </div>
+        <dl class="ortuella__cifras">
+          {datos.map((d) => (
+            <div class="cifra" data-aparece>
+              <dt class="t-s atenuado">{d.texto}</dt>
+              <dd>
+                <span class="t-2 cifra__num" data-contar data-de={d.de} data-a={d.a}>{fmt(d.a)}</span>
+                <span class="t-s">{d.unidad}{d.de ? ` (antes, ${fmt(d.de)})` : ''}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ortuella__foto {
+    aspect-ratio: 16 / 7;
+  }
+  .ortuella__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 112px);
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+  .ortuella__texto {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+  }
+  .ortuella__texto .t-4 {
+    max-width: 34ch;
+  }
+  .ortuella__premio {
+    width: fit-content;
+    padding: 8px 12px;
+    background: var(--luz);
+    color: var(--tinta);
+    font-weight: 550;
+  }
+  .ortuella__lista {
+    display: grid;
+    gap: 8px;
+    padding-left: 0;
+  }
+  .ortuella__lista li {
+    padding-left: 18px;
+    position: relative;
+  }
+  .ortuella__lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 1px;
+    background: currentColor;
+  }
+  .ortuella__texto .enlace {
+    width: fit-content;
+  }
+  .escala-e {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding-right: 76px;
+  }
+  .escala-e__barra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--w);
+    height: 34px;
+    padding-right: 12px;
+    background: var(--texto);
+    color: var(--fondo);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+    opacity: 0.16;
+    transition: opacity 0.5s var(--ease);
+  }
+  .escala-e__fila.activa .escala-e__barra {
+    opacity: 1;
+    background: var(--luz);
+    color: var(--tinta);
+  }
+  .escala-e__flecha {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 34px;
+    background: var(--tinta);
+    color: var(--blanco);
+    font-size: 0.9rem;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    transform: translateY(calc(var(--pos, 0) * 40px));
+    transition: transform 0.25s linear;
+  }
+  @media (prefers-color-scheme: dark) {
+    .escala-e__flecha {
+      background: var(--blanco);
+      color: var(--tinta);
+    }
+  }
+  .ortuella__cifras {
+    display: grid;
+    gap: 28px;
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .cifra dd {
+    display: grid;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .cifra__num {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 860px) {
+    .ortuella__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .ortuella__foto {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const s = document.querySelector<HTMLElement>('[data-ortuella]');
+  if (s) {
+    const filas = [...s.querySelectorAll<HTMLElement>('[data-letra]')];
+    const flecha = s.querySelector<HTMLElement>('[data-flecha]')!;
+    const letra = s.querySelector<HTMLElement>('[data-flecha-letra]')!;
+    const marcar = (i: number) => {
+      filas.forEach((f, k) => f.classList.toggle('activa', k === i));
+      flecha.style.setProperty('--pos', String(i));
+      letra.textContent = filas[i].dataset.letra!;
+    };
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducido) {
+      marcar(0);
+    } else {
+      marcar(4);
+      ScrollTrigger.create({
+        trigger: s.querySelector('[data-escala-e]'),
+        start: 'top 75%',
+        end: 'bottom 35%',
+        scrub: true,
+        onUpdate: (st) => marcar(Math.round(4 - st.progress * 4)),
+      });
+      const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+      s.querySelectorAll<HTMLElement>('[data-contar]').forEach((el) => {
+        const de = Number(el.dataset.de);
+        const a = Number(el.dataset.a);
+        const o = { v: de };
+        el.textContent = nf.format(de);
+        gsap.to(o, {
+          v: a,
+          duration: 1.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          onUpdate: () => (el.textContent = nf.format(Math.round(o.v))),
+        });
+      });
+    }
+  }
+</script>

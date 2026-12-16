@@ -1,0 +1,127 @@
+---
+// Proyectos destacados en una rejilla irregular (siete piezas, siete celdas) y enlace al archivo completo.
+import { Image } from 'astro:assets';
+import Icono from '../Icono.astro';
+import { TODOS, porSlug, fotosDe, TIPOS, urlDe } from '../../data/proyectos';
+const orden = [
+  'reforma-integral-piso-libreria',
+  'reforma-piso-frente-al-mar-castro-urdiales',
+  'clinica-dental-las-arenas-getxo',
+  'reforma-piso-casco-viejo-tres-dormitorios',
+  'oficinas-uria-menendez-torre-iberdrola',
+  'rehabilitacion-atico-bilbao',
+  'reforma-casa-jardin-getxo',
+];
+const celdas = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const items = orden.map((s, i) => {
+  const p = porSlug(s)!;
+  return { p, img: fotosDe(p.clave)[0], alt: p.alts[0], area: celdas[i] };
+});
+---
+<section class="destacados tema-dia seccion" data-tema-banda="dia" aria-labelledby="destacados-titulo">
+  <div class="contenedor">
+    <header class="destacados__cab">
+      <h2 id="destacados-titulo" class="t-1 titular-animado"><span class="linea-mascara"><span>Proyectos.</span></span></h2>
+      <a class="boton boton--linea" href="/proyectos/" data-aparece>Ver los {TODOS.length} proyectos<Icono nombre="arrow-right" /></a>
+    </header>
+    <ul class="destacados__rejilla">
+      {items.map((it, i) => (
+        <li class={`tesela tesela--${it.area}`} data-aparece style={`--i:${i % 3}`}>
+          <a href={urlDe(it.p)}>
+            <span class="foto tesela__foto">
+              <Image src={it.img} alt={it.alt} widths={[480, 800, 1200, 1600]} sizes={it.area === 'a' ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 42vw'} loading="lazy" />
+            </span>
+            <span class="tesela__pie">
+              <span class="tesela__nombre">{it.p.lema}</span>
+              <span class="t-s atenuado">{it.p.nombre} · {it.p.barrio ?? it.p.lugar ?? TIPOS[it.p.tipo]}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .destacados__cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+  .destacados__rejilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      'a a a a a a a b b b b b'
+      'a a a a a a a c c c c c'
+      'd d d d d e e e e e e e'
+      'f f f f f f f g g g g g';
+    gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px);
+  }
+  .tesela--a { grid-area: a; }
+  .tesela--b { grid-area: b; }
+  .tesela--c { grid-area: c; }
+  .tesela--d { grid-area: d; }
+  .tesela--e { grid-area: e; }
+  .tesela--f { grid-area: f; }
+  .tesela--g { grid-area: g; }
+  .tesela a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+  }
+  .tesela__foto {
+    display: block;
+    flex: 1;
+    min-height: 220px;
+    aspect-ratio: 4 / 3;
+  }
+  .tesela--a .tesela__foto {
+    aspect-ratio: auto;
+  }
+  .tesela--d .tesela__foto,
+  .tesela--g .tesela__foto {
+    aspect-ratio: 4 / 5;
+  }
+  .tesela__foto img {
+    transition:
+      transform 1.4s var(--ease),
+      filter 0.6s var(--ease);
+  }
+  .tesela a:hover .tesela__foto img {
+    transform: scale(1.045);
+  }
+  .tesela__pie {
+    display: grid;
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .tesela__nombre {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .tesela a:hover .tesela__nombre {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  @media (max-width: 760px) {
+    .destacados__rejilla {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'a' 'b' 'c' 'd' 'e' 'f' 'g';
+    }
+    .tesela__foto,
+    .tesela--a .tesela__foto,
+    .tesela--d .tesela__foto,
+    .tesela--g .tesela__foto {
+      aspect-ratio: 4 / 3;
+      flex: none;
+    }
+  }
+</style>

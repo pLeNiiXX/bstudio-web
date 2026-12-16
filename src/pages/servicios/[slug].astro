@@ -1,0 +1,365 @@
+---
+// Página de servicio: cabecera partida, qué incluye, oficio (por qué así), casos reales, reseñas, preguntas y guías.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import Resenas from '../../components/Resenas.astro';
+import Preguntas from '../../components/Preguntas.astro';
+import { SERVICIOS, type Servicio } from '../../data/servicios';
+import { deServicio, fotosDe, urlDe, TIPOS } from '../../data/proyectos';
+import { resenasDe } from '../../data/resenas';
+import { serviceNode, faqNode, abs } from '../../lib/seo';
+import { CTA } from '../../data/site';
+import { GUIAS } from '../../data/guias';
+
+export function getStaticPaths() {
+  return SERVICIOS.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+interface Props { s: Servicio }
+const { s } = Astro.props;
+const path = `/servicios/${s.slug}/`;
+const crumbs = [{ name: 'Servicios', path: '/servicios/' }, { name: s.nombre, path }];
+const portada = fotosDe(s.foto[0])[s.foto[1]];
+const og = await getImage({ src: portada, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const casos = deServicio(s.slug)
+  .sort((a, b) => Number(Boolean(a.archivo)) - Number(Boolean(b.archivo)) || Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)) || b.anio - a.anio)
+  .filter((p, i, arr) => arr.findIndex((o) => urlDe(o) === urlDe(p)) === i);
+const visibles = casos.slice(0, 6);
+const resenas = s.temaResenas ? resenasDe(s.temaResenas) : [];
+const otros = SERVICIOS.filter((o) => o.slug !== s.slug);
+const guias = (s.guias ?? []).map((g) => GUIAS.find((x) => x.slug === g)).filter(Boolean) as typeof GUIAS;
+const schema = [
+  serviceNode({ path, name: s.nombre, description: s.description, serviceType: s.serviceType }),
+  faqNode(path, s.preguntas),
+  ...(casos.length
+    ? [{ '@type': 'ItemList', '@id': abs(path) + '#casos', name: `Casos de ${s.nombre.toLowerCase()}`, itemListElement: casos.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(urlDe(c)), name: c.titulo })) }]
+    : []),
+];
+---
+<Base title={s.title} description={s.description} path={path} ogImage={og.src} ogImageAlt={s.fotoAlt} temaCabecera="noche" crumbs={crumbs} schema={schema}>
+  <section class="serv-cab tema-noche" data-tema-banda="noche" data-serv-cab>
+    <div class="serv-cab__foto foto" data-mascara>
+      <Image src={portada} alt={s.fotoAlt} widths={[640, 1024, 1600, 2000]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="serv-cab__texto">
+      <Migas crumbs={crumbs} />
+      <h1 class="t-2 titular-animado serv-cab__h1" data-serv-titulo><span class="linea-mascara"><span>{s.h1}</span></span></h1>
+      <p class="t-4 serv-cab__intro" data-aparece>{s.intro}</p>
+      <div class="serv-cab__acciones" data-aparece style="--i:1">
+        <a class="boton boton--luz" href={CTA.href}>{CTA.texto}<Icono nombre="arrow-right" /></a>
+        {casos.length > 0 && <a class="boton boton--linea" href="#casos">Ver casos reales</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="incluye tema-dia seccion" data-tema-banda="dia" aria-labelledby="incluye-titulo">
+    <div class="contenedor">
+      <h2 id="incluye-titulo" class="t-2 incluye__titulo" data-aparece>Qué hacemos</h2>
+      <ol class="incluye__lista">
+        {s.incluye.map((it, i) => (
+          <li data-aparece style={`--i:${i % 2}`}>
+            <h3 class="t-3">{it.t}</h3>
+            <p class="t-cuerpo">{it.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="oficio tema-noche seccion" data-tema-banda="noche" aria-labelledby="oficio-titulo">
+    <div class="contenedor oficio__rejilla">
+      <h2 id="oficio-titulo" class="t-1 titular-animado"><span class="linea-mascara"><span>{s.oficio.titulo}</span></span></h2>
+      <div class="oficio__texto">
+        {s.oficio.texto.map((t, i) => <p class="t-4" data-aparece style={`--i:${i}`}>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {visibles.length > 0 && (
+    <section id="casos" class="serv-casos tema-dia seccion" data-tema-banda="dia" aria-labelledby="casos-titulo">
+      <div class="contenedor">
+        <div class="serv-casos__cab">
+          <h2 id="casos-titulo" class="t-2">{casos.length === 1 ? 'Un caso real' : `${casos.length} casos reales`}</h2>
+          <a class="enlace" href={`/proyectos/?tipo=${visibles[0].tipo}`}>Ver en el archivo<Icono nombre="arrow-right" /></a>
+        </div>
+        <ul class="serv-casos__lista">
+          {visibles.map((c, i) => (
+            <li data-aparece style={`--i:${i % 3}`} class:list={[{ grande: i === 0 }]}>
+              <a href={urlDe(c)}>
+                <span class="foto"><Image src={fotosDe(c.clave)[0]} alt={c.alts[0]} widths={[400, 720, 1100]} sizes={i === 0 ? '(max-width: 760px) 100vw, 60vw' : '(max-width: 760px) 100vw, 30vw'} loading="lazy" /></span>
+                <span class="serv-casos__lema">{c.lema}</span>
+                <span class="t-s atenuado">{c.nombre} · {[c.barrio, c.lugar].filter(Boolean).join(', ') || TIPOS[c.tipo]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {casos.length > visibles.length && (
+          <ul class="serv-casos__mas t-s">
+            {casos.slice(visibles.length).map((c) => <li><a href={urlDe(c)}>{c.titulo}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  {resenas.length > 0 && <Resenas titulo={s.tituloResenas ?? 'Lo que dicen quienes ya lo han hecho.'} lista={resenas} />}
+
+  <Preguntas preguntas={s.preguntas} />
+
+  {guias.length > 0 && (
+    <section class="tema-dia-2 seccion serv-guias" data-tema-banda="dia" aria-labelledby="guias-titulo">
+      <div class="contenedor">
+        <h2 id="guias-titulo" class="t-2" data-aparece>Para leer antes</h2>
+        <ul class="serv-guias__lista">
+          {guias.map((g) => (
+            <li data-aparece>
+              <a href={`/guias/${g.slug}/`}>
+                <span class="t-3">{g.h1}</span>
+                <span class="t-s atenuado">{g.description}</span>
+                <span class="enlace t-s">Leer la guía<Icono nombre="arrow-right" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="tema-dia seccion otros" data-tema-banda="dia" aria-labelledby="otros-titulo">
+    <div class="contenedor">
+      <h2 id="otros-titulo" class="t-mono atenuado">Otros servicios</h2>
+      <ul class="otros__lista">
+        {otros.map((o) => (
+          <li><a href={`/servicios/${o.slug}/`}><span>{o.nombre}</span><Icono nombre="arrow-right" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .serv-cab {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    min-height: min(100dvh, 980px);
+  }
+  .serv-cab__texto {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    align-content: end;
+    gap: 22px;
+    padding: calc(var(--cab) + 40px) clamp(24px, 4vw, 64px) clamp(40px, 7vh, 80px) max(var(--gutter), calc((100vw - var(--ancho)) / 2 + var(--gutter)));
+  }
+  .serv-cab .migas ol {
+    color: rgba(251, 251, 250, 0.7);
+  }
+  .serv-cab__intro {
+    max-width: 36ch;
+    color: rgba(251, 251, 250, 0.86);
+  }
+  .serv-cab__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .serv-cab__foto {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 420px;
+  }
+  .incluye__titulo {
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .incluye__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(32px, 5vw, 96px);
+  }
+  .incluye__lista li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 26px;
+    border-top: 1px solid var(--linea);
+  }
+  .oficio__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: start;
+  }
+  .oficio__texto {
+    display: grid;
+    gap: 20px;
+    color: rgba(251, 251, 250, 0.86);
+  }
+  .serv-casos__cab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .serv-casos__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px);
+  }
+  .serv-casos__lista li.grande {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .serv-casos__lista a {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+    height: 100%;
+    grid-template-rows: 1fr auto auto;
+  }
+  .serv-casos__lista .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .serv-casos__lista li.grande .foto {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+  .serv-casos__lista img {
+    transition: transform 1.2s var(--ease);
+  }
+  .serv-casos__lista a:hover img {
+    transform: scale(1.04);
+  }
+  .serv-casos__lema {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .serv-casos__mas {
+    columns: 2;
+    column-gap: 48px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--linea);
+  }
+  .serv-casos__mas li {
+    break-inside: avoid;
+    padding-block: 5px;
+  }
+  .serv-casos__mas a {
+    text-decoration: none;
+    color: var(--texto-2);
+  }
+  .serv-casos__mas a:hover {
+    color: var(--texto);
+    text-decoration: underline;
+  }
+  .serv-guias__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    margin-top: 28px;
+  }
+  .serv-guias__lista a {
+    display: grid;
+    gap: 12px;
+    height: 100%;
+    padding: clamp(22px, 2.6vw, 32px);
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+    text-decoration: none;
+    transition: border-color 0.3s;
+  }
+  .tema-dia-2 .serv-guias__lista a {
+    background: var(--dia);
+  }
+  @media (prefers-color-scheme: dark) {
+    .tema-dia-2 .serv-guias__lista a {
+      background: #26272a;
+    }
+  }
+  .serv-guias__lista a:hover {
+    border-color: var(--texto);
+  }
+  .serv-guias__lista .enlace {
+    width: fit-content;
+    margin-top: 8px;
+  }
+  .otros__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px;
+    margin-top: 20px;
+  }
+  .otros__lista a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--linea);
+    font-size: var(--fs-4);
+    font-weight: 500;
+    text-decoration: none;
+    transition: padding 0.4s var(--ease);
+  }
+  .otros__lista a:hover {
+    padding-left: 10px;
+  }
+  .otros__lista a :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 900px) {
+    .serv-cab {
+      grid-template-columns: 1fr;
+    }
+    .serv-cab__foto {
+      grid-column: 1;
+      grid-row: 1;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      margin-top: var(--cab);
+    }
+    .serv-cab__texto {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 32px var(--gutter) 48px;
+    }
+    .incluye__lista,
+    .oficio__rejilla,
+    .serv-guias__lista,
+    .otros__lista {
+      grid-template-columns: 1fr;
+    }
+    .serv-casos__lista {
+      grid-template-columns: 1fr;
+    }
+    .serv-casos__lista li.grande {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .serv-casos__lista li.grande .foto {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+    .serv-casos__mas {
+      columns: 1;
+    }
+  }
+  @media (max-width: 560px) {
+    .incluye__lista li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
+
+<script>
+  const c = document.querySelector<HTMLElement>('[data-serv-cab]');
+  if (c) setTimeout(() => c.querySelectorAll('[data-serv-titulo], [data-aparece], [data-mascara]').forEach((el) => el.classList.add('visto')), 60);
+</script>

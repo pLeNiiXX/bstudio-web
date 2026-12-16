@@ -1,0 +1,194 @@
+---
+// Galería de un proyecto en mosaico irregular. Cada foto abre un visor a pantalla completa (<dialog>, flechas y Esc).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from './Icono.astro';
+import { altDe, type Proyecto } from '../data/proyectos';
+interface Props {
+  fotos: ImageMetadata[];
+  /** Proyecto al que pertenecen las fotos; desde: índice de la primera foto dentro de su carpeta */
+  proyecto: Proyecto;
+  desde?: number;
+  nombre?: string;
+}
+const { fotos, proyecto, desde = 0, nombre = proyecto.nombre } = Astro.props;
+const alt = (i: number) => altDe(proyecto, i + desde, fotos.length + desde);
+const ancho = (i: number) => (i % 5 === 0 ? 'ancha' : i % 5 === 3 ? 'media' : 'normal');
+---
+<div class="galeria" data-galeria>
+  <ul class="galeria__mosaico">
+    {fotos.map((f, i) => (
+      <li class={`galeria__item galeria__item--${ancho(i)}`} data-aparece style={`--i:${i % 3}`}>
+        <button type="button" class="galeria__boton foto" data-abrir={i} aria-label={`Ampliar: ${alt(i)}`}>
+          <Image src={f} alt={alt(i)} widths={[480, 800, 1200, 1600]} sizes={ancho(i) === 'ancha' ? '(max-width: 760px) 100vw, 92vw' : '(max-width: 760px) 100vw, 46vw'} loading="lazy" />
+        </button>
+      </li>
+    ))}
+  </ul>
+  <dialog class="visor" data-visor aria-label={`Fotos de ${nombre}`}>
+    <div class="visor__dentro">
+      {fotos.map((f, i) => (
+        <figure class="visor__foto" data-diapo={i} hidden>
+          <Image src={f} alt={alt(i)} widths={[1200, 1800, 2400]} sizes="100vw" loading="lazy" />
+          <figcaption class="t-s" aria-hidden="true">{alt(i)}</figcaption>
+        </figure>
+      ))}
+      <p class="sr-only" aria-live="polite" data-anuncio></p>
+      <button type="button" class="visor__btn visor__cerrar" data-cerrar aria-label="Cerrar"><Icono nombre="x" /></button>
+      <button type="button" class="visor__btn visor__prev" data-prev aria-label="Foto anterior"><Icono nombre="arrow-left" /></button>
+      <button type="button" class="visor__btn visor__next" data-next aria-label="Foto siguiente"><Icono nombre="arrow-right" /></button>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .galeria__mosaico {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .galeria__item--ancha {
+    grid-column: 1 / -1;
+  }
+  .galeria__boton {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+  }
+  .galeria__item--ancha .galeria__boton {
+    aspect-ratio: 16 / 8;
+  }
+  .galeria__item--media .galeria__boton {
+    aspect-ratio: 4 / 5;
+  }
+  .galeria__boton img {
+    transition: transform 1.2s var(--ease);
+  }
+  .galeria__boton:hover img {
+    transform: scale(1.03);
+  }
+  @media (max-width: 760px) {
+    .galeria__mosaico {
+      grid-template-columns: 1fr;
+    }
+    .galeria__item--ancha .galeria__boton,
+    .galeria__item--media .galeria__boton {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  .visor {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(15, 16, 17, 0.97);
+    color: var(--blanco);
+  }
+  .visor::backdrop {
+    background: rgba(15, 16, 17, 0.9);
+  }
+  .visor__dentro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 64px clamp(16px, 6vw, 96px) 72px;
+  }
+  .visor__foto {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .visor__foto img {
+    max-width: 100%;
+    max-height: calc(100dvh - 160px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .visor__foto figcaption {
+    color: #a6a8ac;
+    text-align: center;
+    max-width: 60ch;
+  }
+  .visor__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--blanco);
+    border: 1px solid rgba(251, 251, 250, 0.25);
+    background: rgba(15, 16, 17, 0.5);
+  }
+  .visor__btn:hover {
+    background: var(--luz);
+    color: var(--tinta);
+    border-color: var(--luz);
+  }
+  .visor__btn :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .visor__cerrar {
+    top: 12px;
+    right: 12px;
+  }
+  .visor__prev {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .visor__next {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+    const visor = g.querySelector<HTMLDialogElement>('[data-visor]')!;
+    const diapos = [...g.querySelectorAll<HTMLElement>('[data-diapo]')];
+    let actual = 0;
+    let origen: HTMLElement | null = null;
+    const mostrar = (i: number) => {
+      actual = (i + diapos.length) % diapos.length;
+      diapos.forEach((d, k) => (d.hidden = k !== actual));
+      const img = diapos[actual].querySelector('img');
+      if (img) img.loading = 'eager';
+      const anuncio = g.querySelector<HTMLElement>('[data-anuncio]');
+      if (anuncio) anuncio.textContent = `Foto ${actual + 1} de ${diapos.length}: ${img?.alt ?? ''}`;
+    };
+    g.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        origen = b;
+        mostrar(Number(b.dataset.abrir));
+        visor.showModal();
+        window.__bs?.lenis?.stop();
+      }),
+    );
+    visor.addEventListener('close', () => {
+      window.__bs?.lenis?.start();
+      origen?.focus();
+    });
+    g.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+    g.querySelector('[data-prev]')!.addEventListener('click', () => mostrar(actual - 1));
+    g.querySelector('[data-next]')!.addEventListener('click', () => mostrar(actual + 1));
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      if (e.key === 'ArrowRight') mostrar(actual + 1);
+    });
+    visor.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === visor || t.classList.contains('visor__dentro') || t.classList.contains('visor__foto')) visor.close();
+    });
+  });
+</script>

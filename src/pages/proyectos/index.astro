@@ -1,0 +1,199 @@
+---
+// Archivo de proyectos: destacados arriba, todos después, con filtro por tipo (sin JS se ven todos).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import { TODOS, fotosDe, TIPOS, urlDe, type Tipo } from '../../data/proyectos';
+import { abs } from '../../lib/seo';
+
+const lista = [...TODOS].sort(
+  (a, b) => Number(Boolean(a.archivo)) - Number(Boolean(b.archivo)) || Number(Boolean(b.destacado)) - Number(Boolean(a.destacado)) || b.anio - a.anio,
+);
+const cuenta = (t: Tipo) => TODOS.filter((p) => p.tipo === t).length;
+const filtros = (Object.keys(TIPOS) as Tipo[]).filter((t) => cuenta(t) > 0);
+const path = '/proyectos/';
+const title = 'Proyectos de arquitectura y reformas en Bilbao | b-studio';
+const description = `${TODOS.length} proyectos de b-studio: reformas integrales de pisos, casas con estructura de madera del Casco Viejo, clínicas, oficinas en la Torre Iberdrola y edificios.`;
+const itemList = {
+  '@type': 'ItemList',
+  '@id': abs(path) + '#lista',
+  itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(urlDe(p)), name: p.titulo })),
+};
+---
+<Base title={title} description={description} path={path} pageType="CollectionPage" crumbs={[{ name: 'Proyectos', path }]} schema={[itemList]}>
+  <section class="tema-dia arch-cab" data-tema-banda="dia">
+    <div class="contenedor">
+      <Migas crumbs={[{ name: 'Proyectos', path }]} />
+      <h1 class="t-0 titular-animado arch-cab__titulo">
+        <span class="linea-mascara"><span>Proyectos.</span></span>
+      </h1>
+      <p class="t-4 arch-cab__sub" data-aparece>Reformas de pisos y casas, locales, oficinas, edificios y urbanismo, desde 2010. Con su encargo, lo que se hizo y fotos de la obra terminada.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo de proyecto" data-filtros hidden>
+        <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos <span>{TODOS.length}</span></button>
+        {filtros.map((t) => (
+          <button type="button" class="filtro" aria-pressed="false" data-filtro={t}>{TIPOS[t]} <span>{cuenta(t)}</span></button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tema-dia arch" data-tema-banda="dia" aria-label="Lista de proyectos">
+    <div class="contenedor">
+      <ul class="arch__rejilla" data-rejilla>
+        {lista.map((p, i) => (
+          <li class:list={['ficha', { 'ficha--grande': p.destacado && !p.archivo && i < 9 }]} data-tipo={p.tipo}>
+            <a href={urlDe(p)}>
+              <span class="foto ficha__foto">
+                <Image src={fotosDe(p.clave)[0]} alt={p.alts[0]} widths={[400, 640, 960]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" loading={i < 6 ? 'eager' : 'lazy'} />
+              </span>
+              <span class="ficha__texto">
+                <span class="ficha__lema">{p.lema}</span>
+                <span class="t-s atenuado">{p.nombre} · {[p.barrio, p.lugar].filter(Boolean).join(', ') || TIPOS[p.tipo]}, {p.anio}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="arch__nota t-s atenuado">Los concursos están en <a href="/proyectos/concursos/">concursos</a>; las exposiciones y la docencia, en <a href="/estudio/">el estudio</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .arch-cab {
+    padding-top: calc(var(--cab) + clamp(40px, 7vw, 96px));
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .arch-cab__titulo {
+    margin-top: 20px;
+  }
+  .arch-cab__sub {
+    max-width: 44ch;
+    margin-top: 20px;
+    color: var(--texto-2);
+  }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .filtros:not([hidden]) {
+    display: flex;
+  }
+  .filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--linea);
+    font-size: var(--fs-s);
+    font-weight: 500;
+    transition:
+      background 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .filtro span {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    opacity: 0.6;
+  }
+  .filtro:hover {
+    border-color: var(--texto);
+  }
+  .filtro[aria-pressed='true'] {
+    background: var(--texto);
+    color: var(--fondo);
+    border-color: var(--texto);
+  }
+  .arch {
+    padding-bottom: var(--seccion);
+  }
+  .arch__rejilla {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px);
+  }
+  .ficha--grande {
+    grid-column: span 2;
+  }
+  .ficha a {
+    display: grid;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .ficha__foto {
+    aspect-ratio: 4 / 3;
+  }
+  .ficha--grande .ficha__foto {
+    aspect-ratio: 16 / 9.4;
+  }
+  .ficha__foto img {
+    transition: transform 1.2s var(--ease);
+  }
+  .ficha a:hover img {
+    transform: scale(1.04);
+  }
+  .ficha__texto {
+    display: grid;
+    gap: 4px;
+  }
+  .ficha__lema {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+  .ficha a:hover .ficha__lema {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .ficha[hidden] {
+    display: none;
+  }
+  .arch__nota {
+    margin-top: 48px;
+  }
+  @media (max-width: 1100px) {
+    .arch__rejilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .arch__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .ficha--grande {
+      grid-column: auto;
+    }
+    .ficha--grande .ficha__foto {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-filtros]');
+  const fichas = [...document.querySelectorAll<HTMLElement>('[data-rejilla] > li')];
+  if (caja) {
+    caja.hidden = false;
+    const botones = [...caja.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const aplicar = (f: string) => {
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
+      fichas.forEach((li) => {
+        li.hidden = f !== 'todos' && li.dataset.tipo !== f;
+        li.classList.toggle('ficha--grande', false);
+      });
+      if (f === 'todos') fichas.forEach((li) => li.classList.toggle('ficha--grande', li.dataset.grande === '1'));
+      window.__bs?.lenis?.resize();
+    };
+    fichas.forEach((li) => (li.dataset.grande = li.classList.contains('ficha--grande') ? '1' : '0'));
+    botones.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro!)));
+    const desdeUrl = new URLSearchParams(location.search).get('tipo');
+    if (desdeUrl && botones.some((b) => b.dataset.filtro === desdeUrl)) aplicar(desdeUrl);
+  }
+</script>

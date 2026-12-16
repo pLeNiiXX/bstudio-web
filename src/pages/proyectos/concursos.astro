@@ -1,0 +1,123 @@
+---
+// Concursos de ideas y restringidos (2008-2017), juntos en una página (fusión de 14 fichas; ver seo/redirecciones.md).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import { fotosDe } from '../../data/proyectos';
+import { abs } from '../../lib/seo';
+
+const concursos = [
+  { id: 'oficinas-valencia', clave: 'conc-valencia', anio: 2015, t: 'Oficinas en un edificio emblemático de Valencia', d: 'Concurso restringido para acondicionar la planta quinta y el ático. La propuesta de b-studio y Murad García arquitectos quedó en segundo puesto.', con: 'Con Murad García arquitectos', premio: '2.º puesto' },
+  { id: 'palacio-abaroa', clave: 'conc-abaroa', anio: 2017, t: 'Proceso participativo para el Palacio Abaroa, Lekeitio', d: 'Programa de participación ciudadana para definir los usos, la gestión y la gobernanza del conjunto del palacio, con un equipo interdisciplinar.', con: 'Con G & C arquitectos' },
+  { id: 'mugi', clave: 'conc-mugi', anio: 2014, t: 'MUGI, Ideiak Martxan (Bilbao)', d: 'Un artefacto móvil de madera y hierro, con ruedas de bicicleta reutilizadas y una lona desplegable, que una sola persona puede llevar para crear actividad en la calle.', con: 'Plataforma A trois' },
+  { id: 'bilbohomes', clave: 'conc-bilbohomes', anio: 2014, t: 'Bilbohomes', d: 'Concurso restringido para convertir una nave industrial en apartamentos.', con: 'Con Agurtzane Elguren e Ibai Gandiaga' },
+  { id: 'bolueta', clave: 'conc-bolueta', anio: 2014, t: 'Bilbao Txokoak: Bolueta', d: 'Ideas para mejorar el espacio bajo las vías del metro en Bolueta.', con: 'Con Ttipi Studio' },
+  { id: 'corazon-de-maria', clave: 'conc-corazon', anio: 2013, t: 'Viviendas de la plaza Corazón de María, Bilbao', d: 'Reforma energética y de accesibilidad de viviendas municipales sin cambiar la fachada y con el menor impacto posible en la vida de los vecinos.', con: 'Plataforma Senf Werkstatt', fotos: 1 },
+  { id: 'gure-zura', clave: 'conc-gurezura', anio: 2013, t: 'Gure Zura, Egurtik', d: 'Un stand itinerante desmontable que recuerda a un bosque, con materiales que se reutilizan sin transformarse (cradle to cradle).', con: 'Con Pascal Lecailletel y Oihana Picaza (A trois)' },
+  { id: 'zaldibar', clave: 'conc-zaldibar', anio: 2012, t: 'Haurreskola de Zaldibar', d: 'Una escuela infantil prefabricada para construirse en dos meses de verano, desmontable y reutilizable, con recuperación de agua y fotovoltaica para acercarse a un edificio de consumo cero.', con: 'Con Jon Laurentz, Ibai Gandiaga y Agurtzane Elguren' },
+  { id: 'santa-lucia', clave: 'conc-yelmo', anio: 2012, t: 'Participación en el plan especial de Santa Lucía y Santa María del Yelmo', d: 'Programa de participación ciudadana integrado en el plan especial de protección de los monumentos y su entorno.', con: 'Plataforma NUKE, con G y C arquitectos' },
+  { id: 'basurto', clave: 'conc-basurto', anio: 2012, t: 'Basurto', d: 'Ideas para Basurto: dejar en desuso el «scalextric» de Sabino Arana y convertirlo en parque.' },
+  { id: 'bilbao-txokoak', clave: 'conc-txokoak', anio: 2012, t: 'Bilbao Txokoak', d: 'Recuperar rincones de Bilbao en horizontal y en vertical (medianeras y terraplenes) con huertos urbanos autogestionados.' },
+  { id: 'ategorri', clave: 'conc-ategorri', anio: 2010, t: 'Campo de fútbol de Ategorri, Erandio', d: 'Un estadio en ladera con vistas al Abra: se une el espíritu del campo con una parte nueva que conecta con el Erandio de la ría.', con: 'Con Iñigo Ibáñez' },
+  { id: 'ideas-redondas', clave: 'conc-ideas', anio: 2010, t: 'Ideas redondas', d: 'Usar las piscinas municipales también de noche, con conciertos y sesiones de DJ de 21:00 a 1:00.', con: 'Colectivo con Serie B, Zaldiak y Ula Iruretagoiena' },
+  { id: 'arquitecturas-efimeras', clave: 'conc-efimeras', anio: 2008, t: 'Arquitecturas efímeras: mercadillo de la calle Dos de Mayo, Bilbao', d: 'Cúpulas hinchables para cubrir el mercado y carritos plegables como puestos.', con: 'Con Ula Iruretagoiena, Ibai Gandiaga y Agurtzane Elguren' },
+];
+concursos.sort((a, b) => b.anio - a.anio);
+const path = '/proyectos/concursos/';
+const crumbs = [{ name: 'Proyectos', path: '/proyectos/' }, { name: 'Concursos', path }];
+const title = 'Concursos de arquitectura en Bilbao y Bizkaia, 2008-2017';
+const description = 'Catorce propuestas a concurso en Bizkaia y Valencia (2008-2017): la haurreskola de Zaldibar, el campo de Ategorri, Bilbao Txokoak o el 2.º puesto en Valencia.';
+const lista = { '@type': 'ItemList', '@id': abs(path) + '#lista', itemListElement: concursos.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`${path}#${c.id}`), name: c.t })) };
+---
+<Base title={title} description={description} path={path} pageType="CollectionPage" crumbs={crumbs} schema={[lista]}>
+  <section class="tema-dia conc-cab" data-tema-banda="dia">
+    <div class="contenedor">
+      <Migas crumbs={crumbs} />
+      <h1 class="t-0 titular-animado"><span class="linea-mascara"><span>Concursos.</span></span></h1>
+      <p class="t-4 conc-cab__sub" data-aparece>Ideas presentadas a concurso entre 2008 y 2017, casi siempre con otros estudios. Una escuela infantil, mercados, parques, viviendas y procesos participativos.</p>
+    </div>
+  </section>
+  <section class="tema-dia conc" data-tema-banda="dia" aria-label="Lista de concursos">
+    <div class="contenedor">
+      <ol class="conc__lista">
+        {concursos.map((c, i) => {
+          const fotos = fotosDe(c.clave).slice(0, c.fotos ?? 2);
+          return (
+            <li id={c.id} class="concurso" data-aparece style={`--i:${i % 2}`}>
+              <div class="concurso__texto">
+                <p class="t-mono atenuado">{c.anio}{c.premio ? <span class="concurso__premio">{c.premio}</span> : null}</p>
+                <h2 class="t-3">{c.t}</h2>
+                <p class="t-cuerpo">{c.d}</p>
+                {c.con && <p class="t-s atenuado">{c.con}</p>}
+              </div>
+              <div class:list={['concurso__fotos', { doble: fotos.length > 1 }]}>
+                {fotos.map((f, k) => (
+                  <span class="foto"><Image src={f} alt={`Lámina del concurso «${c.t}»${fotos.length > 1 ? ` (${k + 1} de ${fotos.length})` : ''}`} widths={[400, 800]} sizes="(max-width: 860px) 100vw, 30vw" loading="lazy" /></span>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .conc-cab {
+    padding-top: calc(var(--cab) + clamp(40px, 7vw, 96px));
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .conc-cab h1 {
+    margin-top: 20px;
+  }
+  .conc-cab__sub {
+    max-width: 46ch;
+    margin-top: 20px;
+    color: var(--texto-2);
+  }
+  .conc {
+    padding-bottom: var(--seccion);
+  }
+  .conc__lista {
+    border-top: 1px solid var(--linea);
+  }
+  .concurso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 72px);
+    padding-block: clamp(28px, 3.4vw, 48px);
+    border-bottom: 1px solid var(--linea);
+    scroll-margin-top: calc(var(--cab) + 16px);
+  }
+  .concurso__texto {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+  .concurso__premio {
+    margin-left: 12px;
+    padding: 3px 8px;
+    background: var(--luz);
+    color: var(--tinta);
+  }
+  .concurso__fotos {
+    display: grid;
+    gap: 12px;
+  }
+  .concurso__fotos.doble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .concurso__fotos .foto {
+    aspect-ratio: 4 / 3;
+    background: var(--blanco);
+  }
+  .concurso__fotos img {
+    object-fit: contain;
+  }
+  @media (max-width: 860px) {
+    .concurso {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

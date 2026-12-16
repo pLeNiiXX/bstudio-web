@@ -1,0 +1,299 @@
+---
+// Guía: respuesta corta arriba, índice lateral, cuerpo, «Cómo lo hacemos», casos reales, preguntas y fuentes.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Migas from '../../components/Migas.astro';
+import Icono from '../../components/Icono.astro';
+import Preguntas from '../../components/Preguntas.astro';
+import { GUIAS, type Guia } from '../../data/guias';
+import { porSlug, fotosDe, urlDe } from '../../data/proyectos';
+import { abs, faqNode, ESTUDIO } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return GUIAS.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+interface Props { g: Guia }
+const { g } = Astro.props;
+const path = `/guias/${g.slug}/`;
+const crumbs = [{ name: 'Guías', path: '/guias/' }, { name: g.h1, path }];
+const md = (t = '') =>
+  t
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, txt, href) => `<a href="${href}"${/^https?:/.test(href) ? ' rel="noopener" target="_blank"' : ''}>${txt}</a>`);
+const slugify = (t: string) =>
+  t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const indice = g.cuerpo.filter((b) => b.tipo === 'h2').map((b) => ({ id: slugify(b.texto!), t: b.texto! }));
+const casos = g.casos.map((s) => porSlug(s)).filter(Boolean) as NonNullable<ReturnType<typeof porSlug>>[];
+const fecha = new Date(g.actualizada).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const article = {
+  '@type': 'Article',
+  '@id': abs(path) + '#articulo',
+  headline: g.h1,
+  description: g.description,
+  inLanguage: 'es-ES',
+  datePublished: g.actualizada,
+  dateModified: g.actualizada,
+  author: { '@id': ESTUDIO },
+  publisher: { '@id': ESTUDIO },
+  mainEntityOfPage: abs(path),
+  image: abs('/og/b-studio.jpg'),
+};
+---
+<Base title={g.title} description={g.description} path={path} pageType="WebPage" crumbs={crumbs} schema={[article, faqNode(path, g.preguntas)]}>
+  <article>
+    <header class="guia-cab tema-dia" data-tema-banda="dia">
+      <div class="contenedor guia-cab__dentro">
+        <Migas crumbs={crumbs} />
+        <h1 class="t-1 titular-animado"><span class="linea-mascara"><span>{g.h1}</span></span></h1>
+        <p class="guia-cab__meta t-s atenuado">Por b-studio. Actualizada el {fecha}. Lectura de {g.lectura} minutos.</p>
+        <div class="guia-resumen" data-aparece>
+          <p class="t-mono">En corto</p>
+          <p class="t-4" set:html={md(g.resumen)} />
+        </div>
+      </div>
+    </header>
+
+    <div class="tema-dia guia" data-tema-banda="dia">
+      <div class="contenedor guia__rejilla">
+        {indice.length > 2 && (
+          <nav class="guia__indice" aria-label="En esta guía">
+            <p class="t-mono atenuado">En esta guía</p>
+            <ol>
+              {indice.map((h) => <li><a href={`#${h.id}`}>{h.t}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="guia__cuerpo">
+          {g.cuerpo.map((b) => {
+            if (b.tipo === 'h2') return <h2 id={slugify(b.texto!)} class="t-3">{b.texto}</h2>;
+            if (b.tipo === 'h3') return <h3 class="t-4">{b.texto}</h3>;
+            if (b.tipo === 'lista') return <ul class="guia__lista">{b.items!.map((it) => <li set:html={md(it)} />)}</ul>;
+            if (b.tipo === 'nota') return <p class="guia__nota" set:html={md(b.texto)} />;
+            if (b.tipo === 'tabla')
+              return (
+                <div class="guia__tabla" role="region" aria-label="Tabla" tabindex="0">
+                  <table>
+                    <thead><tr>{b.filas![0].map((c) => <th scope="col" set:html={md(c)} />)}</tr></thead>
+                    <tbody>{b.filas!.slice(1).map((f) => <tr>{f.map((c, i) => (i === 0 ? <th scope="row" set:html={md(c)} /> : <td set:html={md(c)} />))}</tr>)}</tbody>
+                  </table>
+                </div>
+              );
+            return <p set:html={md(b.texto)} />;
+          })}
+          <a class="boton guia__servicio" href={g.servicio.href}>{g.servicio.texto}<Icono nombre="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+
+    {casos.length > 0 && (
+      <section class="tema-dia-2 seccion guia-casos" data-tema-banda="dia" aria-labelledby="guia-casos-t">
+        <div class="contenedor">
+          <h2 id="guia-casos-t" class="t-2">Casos reales</h2>
+          <ul class="guia-casos__lista">
+            {casos.map((c) => (
+              <li>
+                <a href={urlDe(c)}>
+                  <span class="foto"><Image src={fotosDe(c.clave)[0]} alt={c.alts[0]} widths={[400, 720]} sizes="(max-width: 760px) 100vw, 33vw" loading="lazy" /></span>
+                  <span class="guia-casos__lema">{c.lema}</span>
+                  <span class="t-s atenuado">{c.nombre}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <Preguntas preguntas={g.preguntas} titulo="Preguntas frecuentes" />
+
+    {g.fuentes.length > 0 && (
+      <section class="tema-dia guia-fuentes" data-tema-banda="dia" aria-labelledby="fuentes-t">
+        <div class="contenedor">
+          <h2 id="fuentes-t" class="t-mono atenuado">Fuentes consultadas</h2>
+          <ul class="t-s">
+            {g.fuentes.map((f) => <li><a href={f.url} rel="noopener" target="_blank">{f.nombre}</a> <span class="atenuado">(consultada el {new Date(f.consultada).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })})</span></li>)}
+          </ul>
+          <p class="t-s atenuado guia-fuentes__aviso">Esta guía es informativa y no sustituye el estudio de tu caso. Las normas y las ayudas cambian: comprueba siempre la versión vigente.</p>
+        </div>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .guia-cab {
+    padding-top: calc(var(--cab) + clamp(40px, 6vw, 88px));
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .guia-cab__dentro {
+    display: grid;
+    gap: 20px;
+  }
+  .guia-cab h1 {
+    max-width: 18em;
+  }
+  .guia-resumen {
+    display: grid;
+    gap: 10px;
+    max-width: 52rem;
+    margin-top: 12px;
+    padding: clamp(20px, 2.6vw, 32px);
+    background: var(--luz);
+    color: var(--tinta);
+  }
+  .guia-resumen :global(a) {
+    color: var(--tinta);
+  }
+  .guia {
+    padding-bottom: var(--seccion);
+  }
+  .guia__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: start;
+  }
+  .guia__indice {
+    position: sticky;
+    top: calc(var(--cab) + 24px);
+    display: grid;
+    gap: 12px;
+  }
+  .guia__indice ol {
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--linea);
+    font-size: var(--fs-s);
+  }
+  .guia__indice a {
+    display: block;
+    padding: 6px 0 6px 16px;
+    text-decoration: none;
+    color: var(--texto-2);
+  }
+  .guia__indice a:hover {
+    color: var(--texto);
+  }
+  .guia__cuerpo {
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+    max-width: 68ch;
+    grid-column: 2;
+  }
+  .guia__cuerpo > :global(p),
+  .guia__cuerpo :global(li) {
+    color: var(--texto-2);
+    line-height: 1.7;
+  }
+  .guia__cuerpo :global(p strong),
+  .guia__cuerpo :global(li strong) {
+    color: var(--texto);
+    font-weight: 600;
+  }
+  .guia__cuerpo :global(a) {
+    color: var(--texto);
+  }
+  .guia__cuerpo :global(h2) {
+    margin-top: 36px;
+    scroll-margin-top: calc(var(--cab) + 24px);
+  }
+  .guia__cuerpo :global(h3) {
+    margin-top: 12px;
+  }
+  .guia__lista {
+    display: grid;
+    gap: 8px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .guia__nota {
+    padding: 14px 18px;
+    border-left: 3px solid var(--luz);
+    background: var(--superficie);
+  }
+  .guia__tabla {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--linea);
+  }
+  .guia__tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-s);
+  }
+  .guia__tabla th,
+  .guia__tabla td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linea);
+  }
+  .guia__tabla thead th {
+    background: var(--superficie);
+    font-weight: 600;
+  }
+  .guia__tabla tbody th {
+    font-weight: 600;
+  }
+  .guia__tabla td {
+    color: var(--texto-2);
+  }
+  .guia__servicio {
+    margin-top: 28px;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    padding-block: 12px;
+  }
+  .guia-casos__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    margin-top: 32px;
+  }
+  .guia-casos__lista a {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .guia-casos__lista .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .guia-casos__lema {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .guia-fuentes {
+    padding-bottom: var(--seccion);
+  }
+  .guia-fuentes ul {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .guia-fuentes a {
+    color: var(--texto);
+  }
+  .guia-fuentes__aviso {
+    margin-top: 20px;
+    max-width: 70ch;
+  }
+  @media (max-width: 900px) {
+    .guia__rejilla {
+      grid-template-columns: 1fr;
+    }
+    .guia__indice {
+      position: static;
+    }
+    .guia__cuerpo {
+      grid-column: 1;
+    }
+    .guia-casos__lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
